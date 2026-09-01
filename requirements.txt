@@ -1,0 +1,16 @@
+requests
+python-dotenv
+network_as_code
+fastapi
+uvicorn
+numpy
+pandas
+scikit-learn
+xgboost
+joblib
+torch
+shap
+langgraph
+groq
+google-genai
+supabase
