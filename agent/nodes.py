@@ -98,7 +98,7 @@ def decide_signals(state: dict) -> dict:
         f"beneficiary_novelty={txn['beneficiary_novelty']} (0=long-established beneficiary, "
         f"1=brand new beneficiary). Which signals should be checked?"
     )
-    result = call_llm_json(_DECIDE_SYSTEM_PROMPT, user_prompt)
+    result = call_llm_json(_DECIDE_SYSTEM_PROMPT, user_prompt, transaction=txn)
     signals = [s for s in result.get("signals", []) if s in SIGNAL_NAMES]
     return {**state, "signals_to_check": signals, "signal_reasoning": result.get("reasoning", "")}
 
@@ -210,23 +210,43 @@ def check_velocity(state: dict) -> dict:
 
     if triggered is None:
         activity, window_minutes = shortest_activity
+        if activity.get("status") == "unavailable":
+            result["velocity"] = {
+                "count": 0,
+                "window_minutes": window_minutes,
+                "total_amount": 0.0,
+                "escalated": False,
+                "note": "Historical velocity unavailable (persistence offline).",
+                "status": "unavailable",
+            }
+            return {**state, "result": result}
+
+        session_note = (
+            "Evaluated on current-session history only (persistence offline)."
+            if activity.get("status") == "degraded_session_only"
+            else None
+        )
         result["velocity"] = {
             "count": activity["count"],
             "window_minutes": window_minutes,
             "total_amount": activity["total_amount"],
             "escalated": False,
-            "note": None,
+            "note": session_note,
+            "status": activity.get("status", "available"),
         }
         return {**state, "result": result}
 
     activity, window_minutes = triggered
     window_desc = _describe_window(window_minutes)
+    status = activity.get("status", "available")
+    history_label = " [session history]" if status == "degraded_session_only" else ""
     velocity_info = {
         "count": activity["count"],
         "window_minutes": window_minutes,
         "total_amount": activity["total_amount"],
         "escalated": False,
         "note": None,
+        "status": status,
     }
 
     features = result["features"]
@@ -257,10 +277,10 @@ def check_velocity(state: dict) -> dict:
             if sim_recency < RECENT_SWAP_HOURS
             else f"device change {device_recency:.0f}h ago"
         )
-        note = f"{activity['count']} transactions in {window_desc} + {swap_desc} — escalated to block"
+        note = f"{activity['count']} transactions in {window_desc} + {swap_desc} — escalated to block{history_label}"
     else:
         velocity_decision = "step-up"
-        note = f"{activity['count']} transactions in {window_desc} — escalated to step-up"
+        note = f"{activity['count']} transactions in {window_desc} — escalated to step-up{history_label}"
 
     if _SEVERITY[velocity_decision] > _SEVERITY[result["decision"]]:
         result["decision"] = velocity_decision

@@ -2,29 +2,32 @@
 
 Full project spec: `PROJECT_BRIEF.md`. This file is just "how do I start it."
 
+### Recommended Development Runtime
+- **Python:** 3.12 (e.g. via `uv venv .venv --python 3.12`)
+- **macOS Apple Silicon:** Requires Homebrew `libomp` for XGBoost:
+  ```bash
+  brew install libomp
+  ```
+  Amanah automatically constrains OpenMP to one thread on Apple Silicon for compatibility with the serialized XGBoost/scikit-learn ensemble.
+
 Two servers, two terminal windows, both from the repo root
 (`Amanah/`).
 
 ## 1. Backend (FastAPI)
 
+```bash
+uvicorn api.main:app --port 8000 --reload
 ```
-.venv/Scripts/python.exe -m uvicorn api.main:app --port 8020 --reload
-```
+(or `python -m uvicorn api.main:app --port 8000 --reload`)
 
 Leave this terminal open. It's ready when you see `Uvicorn running on
-http://127.0.0.1:8020`. `--reload` is meant to pick up code changes
-automatically, but in this dev environment it's proven unreliable — if a
-change doesn't seem to be taking effect, don't trust it; stop the process
-and start it fresh.
+http://127.0.0.1:8000`.
 
-Port is 8020, not 8000 — this Windows dev session has repeatedly left
-zombie processes squatting on ports (8000, then 8010) that neither
-`Stop-Process` nor `taskkill` could reliably clear, even when Windows
-itself reports the owning process no longer exists. If you hit a port
-that won't free up, the fastest fix is just picking a new port rather than
-debugging it — update `dashboard/.env.local`'s `NEXT_PUBLIC_API_URL` and
-this command to match whatever port you land on. On a fresh machine/reboot
-8000 is probably fine.
+Port 8000 is the project standard across the FastAPI backend, the Next.js
+dashboard API client (`dashboard/lib/api.ts`), and the CAMARA Number Verification
+redirect callback. If port 8000 is already occupied on your machine, you can run
+on an alternative port (e.g. `--port 8020`) and set
+`NEXT_PUBLIC_API_URL=http://localhost:8020` in `dashboard/.env.local`.
 
 Needs a real `.env` file at the repo root with `NOKIA_NAC_API_KEY`,
 `GROQ_API_KEY`, `GEMINI_API_KEY`, `SUPABASE_URL`, `SUPABASE_KEY` filled in

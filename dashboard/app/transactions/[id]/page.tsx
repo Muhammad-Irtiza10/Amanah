@@ -19,7 +19,7 @@ export default async function TransactionPage({
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-10">
-      <Link href="/" className="mb-6 inline-block text-sm text-neutral-500 hover:text-neutral-300">
+      <Link href="/decisions" className="mb-6 inline-block text-sm text-neutral-500 hover:text-neutral-300">
         ← back to feed
       </Link>
       <TransactionDetail transaction={transaction} />

@@ -42,6 +42,7 @@ class VelocityInfo(BaseModel):
     total_amount: float
     escalated: bool
     note: str | None
+    status: str = "available"
 
 
 class DecisionResponse(BaseModel):

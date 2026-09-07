@@ -66,15 +66,90 @@ def _call_gemini(system_prompt: str, user_prompt: str) -> str:
     return response.text
 
 
-def call_llm_json(system_prompt: str, user_prompt: str) -> dict:
-    """Call Groq first; fall back to Gemini Flash if Groq errors or rate-limits.
+SUPPORTED_SIGNALS = [
+    "sim_swap",
+    "device_swap",
+    "roaming",
+    "reachability",
+    "number_verification",
+]
 
-    Both prompts must ask for strict JSON output; this returns it parsed.
+DETERMINISTIC_FALLBACK_REASONING = (
+    "Deterministic fallback used because external LLM providers were unavailable. "
+    "Signals selected from transaction risk context."
+)
+
+
+def deterministic_signal_selector(transaction: dict | None = None) -> dict:
+    """Deterministic local safety policy for selecting CAMARA signals when
+    external LLM providers are unavailable.
+
+    Thresholds are calibrated against normal vs. fraud distributions in
+    ml/data/generate_synthetic.py and ml/risk_engine.py:
+    - Normal daytime transfers: 06:00 to 22:00, amount < $500, novelty < 0.5
+    - Elevated-risk: single anomaly (novelty >= 0.5, odd hour <6 or >=23, or amount >= $500)
+    - High-risk: multiple compounding risk flags (high amount + new beneficiary, etc.)
     """
+    if not transaction:
+        return {
+            "signals": list(SUPPORTED_SIGNALS),
+            "reasoning": DETERMINISTIC_FALLBACK_REASONING,
+        }
+
+    amount = float(transaction.get("amount", 0.0))
+    hour_of_day = int(transaction.get("hour_of_day", 12))
+    beneficiary_novelty = float(transaction.get("beneficiary_novelty", 0.0))
+
+    is_elevated_amount = amount >= 500.0
+    is_high_amount = amount >= 1500.0
+    is_unusual_hour = hour_of_day < 6 or hour_of_day >= 23
+    is_new_beneficiary = beneficiary_novelty >= 0.5
+
+    # HIGH-RISK: combination of high amount, new beneficiary, or unusual hour
+    if (
+        (is_high_amount and is_new_beneficiary)
+        or (is_new_beneficiary and is_unusual_hour)
+        or (is_high_amount and is_unusual_hour)
+    ):
+        signals = ["sim_swap", "device_swap", "roaming", "reachability", "number_verification"]
+    # ELEVATED-RISK: any single risk flag
+    elif is_new_beneficiary or is_unusual_hour or is_elevated_amount:
+        signals = ["sim_swap", "device_swap", "roaming", "reachability"]
+    # LOWER-RISK: ordinary amount, normal transaction hour, established beneficiary
+    else:
+        signals = ["number_verification"]
+
+    return {
+        "signals": signals,
+        "reasoning": DETERMINISTIC_FALLBACK_REASONING,
+    }
+
+
+def call_llm_json(system_prompt: str, user_prompt: str, transaction: dict | None = None) -> dict:
+    """Call Groq first; fall back to Gemini Flash if Groq errors or rate-limits.
+    If both external LLM providers fail or are unavailable, fall back to
+    deterministic signal selection based on transaction risk context.
+
+    Both external prompts ask for strict JSON output; this returns it parsed.
+    """
+    # 1. Primary: Groq
     try:
         raw = _call_groq(system_prompt, user_prompt)
+        parsed = json.loads(raw)
+        print("[agent/llm] signal_selector=groq")
+        return parsed
     except Exception as exc:
-        print(f"[agent/llm] Groq failed ({exc}), falling back to Gemini")
-        raw = _call_gemini(system_prompt, user_prompt)
+        print(f"[agent/llm] Groq failed ({exc.__class__.__name__}), falling back to Gemini")
 
-    return json.loads(raw)
+    # 2. Secondary: Gemini Flash
+    try:
+        raw = _call_gemini(system_prompt, user_prompt)
+        parsed = json.loads(raw)
+        print("[agent/llm] signal_selector=gemini")
+        return parsed
+    except Exception as exc:
+        print(f"[agent/llm] Gemini failed ({exc.__class__.__name__}), falling back to deterministic safety policy")
+
+    # 3. Deterministic Safety Fallback (Zero external network/credential dependencies)
+    print("[agent/llm] signal_selector=deterministic_fallback")
+    return deterministic_signal_selector(transaction)

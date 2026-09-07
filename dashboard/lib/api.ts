@@ -29,6 +29,7 @@ export interface VelocityInfo {
   total_amount: number;
   escalated: boolean;
   note: string | null;
+  status?: string;
 }
 
 export interface DecisionResponse {
