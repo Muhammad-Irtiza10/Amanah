@@ -105,3 +105,17 @@ export async function clearPhoneNumberHistory(phoneNumber: string): Promise<numb
   const data = await res.json();
   return data.deleted;
 }
+
+// Operational health check: probes backend GET /health to determine server connectivity.
+export async function checkHealth(): Promise<boolean> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/health`, {
+      cache: "no-store",
+    });
+    if (!res.ok) return false;
+    const data = await res.json();
+    return data?.status === "ok";
+  } catch {
+    return false;
+  }
+}

@@ -90,7 +90,7 @@ export default function VerifyPage() {
 
           <div className="border-t border-neutral-800 pt-4">
             <p className="mb-1.5 text-xs text-neutral-600">
-              Testing tool — not part of the end-user flow. Resets this number's
+              Testing tool — not part of the end-user flow. Resets this number&apos;s
               recent-activity history, so repeated test transfers (e.g. for the
               structuring/velocity demo) start from zero every time.
             </p>
