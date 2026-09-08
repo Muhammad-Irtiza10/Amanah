@@ -5,9 +5,9 @@
 import type { TransactionRecord } from "@/lib/api";
 
 const DECISION_COLOR: Record<string, string> = {
-  approve: "#5fb891",
-  "step-up": "#d4a843",
-  block: "#e2857a",
+  approve: "text-emerald-400",
+  "step-up": "text-amber-400",
+  block: "text-red-400",
 };
 
 function pad2(n: number): string {
@@ -61,31 +61,44 @@ export default function ReasoningTrace({ transaction }: { transaction: Transacti
   const anomalyRatio = aeThreshold > 0 ? aeTotalError / aeThreshold : 0;
 
   return (
-    <div className="rounded-xl border border-[#1e2e26] bg-[#0d1712] p-5 shadow-lg">
-      <div className="mb-5 flex items-center gap-2">
-        <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
-        <span className="h-3 w-3 rounded-full bg-[#ffbd2e]" />
-        <span className="h-3 w-3 rounded-full bg-[#28c840]" />
-        <span className="ml-2 text-xs text-[#6b8478]">amanah · reasoning trace</span>
+    <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-terminal)] p-5 shadow-lg">
+      <div className="mb-4 flex items-center justify-between border-b border-white/5 pb-3">
+        <div className="flex items-center gap-2">
+          <span className="h-2.5 w-2.5 rounded-full bg-red-500/80" />
+          <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
+          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+          <span className="ml-2 font-mono text-xs text-neutral-400">
+            amanah · model evidence trace (SHAP attribution)
+          </span>
+        </div>
+        <span className="font-mono text-[10px] text-neutral-500 uppercase">
+          Stacking Meta-Classifier
+        </span>
       </div>
 
       <p
-        className="mb-4 font-mono text-sm font-bold"
-        style={{ color: DECISION_COLOR[transaction.decision] }}
+        className={`mb-4 font-mono text-sm font-bold ${
+          DECISION_COLOR[transaction.decision] ?? "text-neutral-200"
+        }`}
       >
         TXN #{transaction.id.slice(0, 8).toUpperCase()} — {transaction.decision.toUpperCase()} (risk{" "}
-        {transaction.risk_score.toFixed(2)})
+        {transaction.risk_score.toFixed(3)})
       </p>
 
-      <div className="mb-4 space-y-1.5 font-mono text-sm">
+      {/* SHAP Ranked Contributions */}
+      <div className="mb-5 space-y-2 font-mono text-xs">
         {rows.map(([feature, pct]) => {
           const positive = pct >= 0;
           return (
             <div key={feature} className="flex items-baseline justify-between gap-4">
-              <span className={positive ? "text-[#d9ded7]" : "text-[#5f7669]"}>
+              <span className={positive ? "text-neutral-200" : "text-neutral-400"}>
                 {describeFeature(feature, transaction.features[feature])}
               </span>
-              <span className={positive ? "text-[#e2857a]" : "text-[#5fae91]"}>
+              <span
+                className={`font-semibold ${
+                  positive ? "text-red-400" : "text-emerald-400"
+                }`}
+              >
                 {positive ? "+" : ""}
                 {pct.toFixed(0)}%
               </span>
@@ -94,20 +107,24 @@ export default function ReasoningTrace({ transaction }: { transaction: Transacti
         })}
       </div>
 
-      <p
-        className="font-mono text-xs italic"
-        style={{ color: ae.is_anomaly ? "#d1a94c" : "#5f7669" }}
-      >
-        {ae.is_anomaly
-          ? `Anomaly: ${anomalyRatio.toFixed(1)}× above normal-transaction threshold`
-          : `No anomaly flagged (${anomalyRatio.toFixed(1)}× threshold)`}
-      </p>
-
-      {transaction.velocity.escalated && (
-        <p className="mt-2 font-mono text-xs font-bold" style={{ color: "#e2857a" }}>
-          Velocity: {transaction.velocity.note}
+      {/* Autoencoder Anomaly Attribution Footer */}
+      <div className="border-t border-white/5 pt-3">
+        <p
+          className={`font-mono text-xs ${
+            ae.is_anomaly ? "text-amber-400 font-medium" : "text-neutral-400"
+          }`}
+        >
+          {ae.is_anomaly
+            ? `Autoencoder Anomaly: ${anomalyRatio.toFixed(1)}× above baseline threshold`
+            : `Autoencoder Anomaly: Within permissible distribution (${anomalyRatio.toFixed(1)}× threshold)`}
         </p>
-      )}
+
+        {transaction.velocity.escalated && (
+          <p className="mt-2 font-mono text-xs font-semibold text-amber-300">
+            Velocity Escalation Note: {transaction.velocity.note}
+          </p>
+        )}
+      </div>
     </div>
   );
 }

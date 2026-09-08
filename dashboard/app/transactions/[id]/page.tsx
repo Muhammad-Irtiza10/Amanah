@@ -18,10 +18,19 @@ export default async function TransactionPage({
   }
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10">
-      <Link href="/decisions" className="mb-6 inline-block text-sm text-neutral-500 hover:text-neutral-300">
-        ← back to feed
-      </Link>
+    <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+      {/* Navigation Breadcrumb */}
+      <div className="mb-6">
+        <Link
+          href="/decisions"
+          className="inline-flex items-center gap-1.5 font-mono text-xs text-neutral-400 transition-colors hover:text-neutral-200 focus-visible:rounded"
+        >
+          <span>←</span>
+          <span>Live Decisions</span>
+        </Link>
+      </div>
+
+      {/* Forensic Dossier */}
       <TransactionDetail transaction={transaction} />
     </main>
   );
