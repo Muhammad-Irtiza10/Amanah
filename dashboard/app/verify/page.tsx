@@ -1,146 +1,308 @@
 "use client";
 
-import Link from "next/link";
-import { useState, type FormEvent } from "react";
-import { clearPhoneNumberHistory, submitTransaction, type DecisionResponse } from "@/lib/api";
-
-type Stage = "form" | "verifying" | "result";
-
-const RESULT_COPY: Record<string, { title: string; tone: string }> = {
-  approve: { title: "Transfer approved", tone: "text-emerald-400" },
-  "step-up": { title: "Extra verification needed", tone: "text-amber-400" },
-  block: { title: "Transfer blocked", tone: "text-red-400" },
-};
+import React, { useState, type FormEvent } from "react";
+import { submitTransaction, type DecisionResponse, type TransactionRequest } from "@/lib/api";
+import AdaptiveSignalRail from "@/components/verify/AdaptiveSignalRail";
+import TransactionJourney, { type JourneyStageState } from "@/components/verify/TransactionJourney";
+import DecisionReveal from "@/components/verify/DecisionReveal";
+import JudgeDemoDock, { type ScenarioPreset } from "@/components/verify/JudgeDemoDock";
 
 export default function VerifyPage() {
-  const [stage, setStage] = useState<Stage>("form");
-  const [phoneNumber, setPhoneNumber] = useState("+99999991000");
-  const [amount, setAmount] = useState("250");
+  // Customer Banking Form State
+  const [phone, setPhone] = useState("+99999991001");
+  const [amount, setAmount] = useState("75");
   const [isNewRecipient, setIsNewRecipient] = useState(false);
+  const [customHour, setCustomHour] = useState<number | null>(null);
+  const [isPresetActive, setIsPresetActive] = useState(false);
+
+  // Execution & Telemetry State
+  const [inFlight, setInFlight] = useState(false);
   const [result, setResult] = useState<DecisionResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [clearStatus, setClearStatus] = useState<string | null>(null);
 
-  async function handleClearHistory() {
-    setClearStatus(null);
+  // Derive Journey Stage
+  const journeyState: JourneyStageState = inFlight
+    ? "processing"
+    : result
+    ? "resolved"
+    : "idle";
+
+  // Formatted display amount for CTA
+  const numericAmount = parseFloat(amount);
+  const formattedAmount =
+    isNaN(numericAmount) || numericAmount <= 0
+      ? "0"
+      : numericAmount.toLocaleString("en-US");
+
+  // Handle standard customer form submission
+  async function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    if (inFlight) return;
+
+    setError(null);
+    setInFlight(true);
+
+    const parsedAmount = parseFloat(amount);
+    if (isNaN(parsedAmount) || parsedAmount <= 0) {
+      setError("Please specify a valid transfer amount.");
+      setInFlight(false);
+      return;
+    }
+
+    const payload: TransactionRequest = {
+      phone_number: phone.trim(),
+      amount: parsedAmount,
+      hour_of_day: customHour ?? new Date().getHours(),
+      beneficiary_novelty: isNewRecipient ? 0.90 : 0.05,
+    };
+
     try {
-      const deleted = await clearPhoneNumberHistory(phoneNumber);
-      setClearStatus(`Cleared ${deleted} past transaction${deleted === 1 ? "" : "s"} for this number.`);
+      const decision = await submitTransaction(payload);
+      setResult(decision);
     } catch (err) {
-      setClearStatus(err instanceof Error ? err.message : "Failed to clear history");
+      setError(err instanceof Error ? err.message : "Failed to execute transaction verification");
+    } finally {
+      setInFlight(false);
     }
   }
 
-  async function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-    setStage("verifying");
+  // Handle Preset Selection from Judge Demo Dock
+  function handleLoadPreset(preset: ScenarioPreset) {
+    setPhone(preset.phone);
+    setAmount(String(preset.amount));
+    setIsNewRecipient(preset.novelty >= 0.5);
+    setCustomHour(preset.hour);
+    setIsPresetActive(true);
     setError(null);
-    try {
-      const decision = await submitTransaction({
-        phone_number: phoneNumber,
-        amount: parseFloat(amount),
-        hour_of_day: new Date().getHours(),
-        beneficiary_novelty: isNewRecipient ? 0.9 : 0.1,
-      });
-      setResult(decision);
-      setStage("result");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong");
-      setStage("form");
-    }
+  }
+
+  // Handle Scenario Auto-Execution Start
+  function handleScenarioStart() {
+    setInFlight(true);
+    setError(null);
+  }
+
+  // Handle Scenario Execution Complete
+  function handleScenarioComplete(data: DecisionResponse) {
+    setResult(data);
+    setInFlight(false);
+  }
+
+  function handleResetForm() {
+    setResult(null);
+    setError(null);
+    setCustomHour(null);
+    setIsPresetActive(false);
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center px-6 py-10">
-      {stage === "form" && (
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <h1 className="text-xl font-semibold text-neutral-100">Send money</h1>
-          <label className="block text-sm text-neutral-400">
-            Phone number
-            <input
-              value={phoneNumber}
-              onChange={(e) => setPhoneNumber(e.target.value)}
-              className="mt-1 w-full rounded border border-neutral-700 bg-neutral-900 px-3 py-2 text-neutral-100"
-            />
-          </label>
-          <label className="block text-sm text-neutral-400">
-            Amount
-            <input
-              type="number"
-              value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-              className="mt-1 w-full rounded border border-neutral-700 bg-neutral-900 px-3 py-2 text-neutral-100"
-            />
-          </label>
-          <label className="flex items-center gap-2 text-sm text-neutral-400">
-            <input
-              type="checkbox"
-              checked={isNewRecipient}
-              onChange={(e) => setIsNewRecipient(e.target.checked)}
-            />
-            This is a new recipient
-          </label>
-          {error && <p className="text-sm text-red-400">{error}</p>}
-          <button
-            type="submit"
-            className="w-full rounded bg-emerald-600 px-4 py-2 font-medium text-white hover:bg-emerald-500"
-          >
-            Send transfer
-          </button>
+    <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      {/* Page Header */}
+      <div className="mb-8">
+        <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-emerald-400">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+          Secure Remittance Verification Sandbox
+        </div>
+        <h1 className="mt-1 font-mono text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+          Adaptive Network Risk Verification
+        </h1>
+        <p className="mt-1.5 max-w-3xl text-xs text-[var(--text-secondary)] sm:text-sm">
+          Simulate high-assurance payments with CAMARA telecom intelligence. Evaluates SIM swap recency,
+          device hardware binding, and roaming state via dual-branch ML with velocity structuring protection.
+        </p>
+      </div>
 
-          <div className="border-t border-neutral-800 pt-4">
-            <p className="mb-1.5 text-xs text-neutral-600">
-              Testing tool — not part of the end-user flow. Resets this number&apos;s
-              recent-activity history, so repeated test transfers (e.g. for the
-              structuring/velocity demo) start from zero every time.
-            </p>
-            <button
-              type="button"
-              onClick={handleClearHistory}
-              className="text-xs text-neutral-500 underline hover:text-neutral-300"
-            >
-              Clear history for {phoneNumber || "this number"}
-            </button>
-            {clearStatus && <p className="mt-1 text-xs text-neutral-500">{clearStatus}</p>}
+      {/* Main Coordinated Workspace Layout */}
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        {/* Left Column: Customer Banking Remittance Interface (5 Cols on LG) */}
+        <div className="lg:col-span-5">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-6 shadow-xl">
+            {/* Header: Customer Banking typography */}
+            <div className="mb-6 flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
+              <div>
+                <h2 className="text-base font-semibold text-neutral-100">
+                  Direct Remittance
+                </h2>
+                <p className="text-xs text-neutral-400">
+                  Institutional Cross-Border Transfer
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                {isPresetActive && (
+                  <span className="rounded bg-neutral-800/80 px-2 py-0.5 font-mono text-[10px] text-neutral-400">
+                    Demo preset loaded
+                  </span>
+                )}
+                <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] text-emerald-400">
+                  Amanah Protected
+                </span>
+              </div>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {/* Account Mobile (Subscriber Telemetry Binding) */}
+              <div>
+                <label className="block text-xs font-medium text-neutral-300">
+                  Account Mobile (Registered SIM)
+                </label>
+                <div className="relative mt-1">
+                  <input
+                    type="tel"
+                    required
+                    disabled={inFlight}
+                    value={phone}
+                    onChange={(e) => {
+                      setPhone(e.target.value);
+                      setIsPresetActive(false);
+                    }}
+                    placeholder="+99999991001"
+                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-secondary)] px-3.5 py-2.5 font-mono text-sm text-neutral-100 placeholder-neutral-500 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 disabled:opacity-50"
+                  />
+                </div>
+                <p className="mt-1.5 text-xs leading-relaxed text-neutral-400">
+                  Registered subscriber number used for CAMARA network verification.
+                </p>
+              </div>
+
+              {/* Transfer Amount ($ USD) */}
+              <div>
+                <label className="block text-xs font-medium text-neutral-300">
+                  Transfer Amount ($ USD)
+                </label>
+                <div className="relative mt-1">
+                  <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 font-mono text-sm text-neutral-400">
+                    $
+                  </span>
+                  <input
+                    type="number"
+                    min="1"
+                    step="any"
+                    required
+                    disabled={inFlight}
+                    value={amount}
+                    onChange={(e) => {
+                      setAmount(e.target.value);
+                      setIsPresetActive(false);
+                    }}
+                    placeholder="75.00"
+                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-secondary)] pl-8 pr-3.5 py-2.5 font-mono text-sm text-neutral-100 placeholder-neutral-500 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 disabled:opacity-50"
+                  />
+                </div>
+              </div>
+
+              {/* Beneficiary Relationship (Customer Banking Language) */}
+              <div>
+                <label className="block text-xs font-medium text-neutral-300">
+                  Beneficiary Relationship
+                </label>
+                <div className="mt-1.5 grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    disabled={inFlight}
+                    onClick={() => {
+                      setIsNewRecipient(false);
+                      setIsPresetActive(false);
+                    }}
+                    className={`rounded-lg border px-3.5 py-2.5 text-left transition-all ${
+                      !isNewRecipient
+                        ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-300 font-medium"
+                        : "border-neutral-800 bg-neutral-900/50 text-neutral-400 hover:border-neutral-700 hover:text-neutral-200"
+                    } disabled:opacity-50`}
+                  >
+                    <p className="text-xs font-medium">Known Recipient</p>
+                    <p className="text-[11px] text-neutral-400">Established contact</p>
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={inFlight}
+                    onClick={() => {
+                      setIsNewRecipient(true);
+                      setIsPresetActive(false);
+                    }}
+                    className={`rounded-lg border px-3.5 py-2.5 text-left transition-all ${
+                      isNewRecipient
+                        ? "border-orange-500/50 bg-orange-500/10 text-orange-300 font-medium"
+                        : "border-neutral-800 bg-neutral-900/50 text-neutral-400 hover:border-neutral-700 hover:text-neutral-200"
+                    } disabled:opacity-50`}
+                  >
+                    <p className="text-xs font-medium">New Recipient</p>
+                    <p className="text-[11px] text-neutral-400">First-time transfer</p>
+                  </button>
+                </div>
+              </div>
+
+              {/* Error Banner */}
+              {error && (
+                <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-300">
+                  {error}
+                </div>
+              )}
+
+              {/* Contextual Banking CTA */}
+              <div className="pt-2">
+                <button
+                  type="submit"
+                  disabled={inFlight}
+                  className="w-full rounded-lg bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-md transition-all hover:bg-emerald-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 disabled:opacity-50"
+                >
+                  {inFlight ? "Assessing Network Evidence..." : `Send $${formattedAmount}`}
+                </button>
+                <div className="mt-2.5 flex items-center justify-center gap-1.5 text-[11px] text-neutral-400">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500/70" />
+                  <span>Protected by Amanah Adaptive Intelligence</span>
+                </div>
+              </div>
+            </form>
+
+            {/* Post-Resolution Actions */}
+            {result && (
+              <div className="mt-4 border-t border-[var(--border-subtle)] pt-4 text-center">
+                <button
+                  type="button"
+                  onClick={handleResetForm}
+                  className="text-xs text-neutral-400 underline hover:text-neutral-200"
+                >
+                  Clear & Prepare Another Transfer
+                </button>
+              </div>
+            )}
           </div>
-        </form>
-      )}
-
-      {stage === "verifying" && (
-        <div className="flex flex-col items-center gap-3 text-center">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-neutral-700 border-t-emerald-500" />
-          <p className="text-neutral-400">Verifying your transaction…</p>
         </div>
-      )}
 
-      {stage === "result" && result && (
-        <div className="space-y-3 text-center">
-          <p className={`text-xl font-semibold ${RESULT_COPY[result.decision].tone}`}>
-            {RESULT_COPY[result.decision].title}
-          </p>
-          {result.decision === "step-up" && (
-            <p className="text-sm text-neutral-400">
-              We need to confirm this is really you before sending.
-            </p>
-          )}
+        {/* Right Column: Amanah Network Intelligence (7 Cols on LG) */}
+        <div className="space-y-6 lg:col-span-7">
+          {/* Continuous Connected Journey Timeline */}
+          <TransactionJourney
+            stageState={journeyState}
+            decision={result?.decision}
+            signalsCount={result?.signals_checked.length}
+            drivingBranch={result?.driving_branch}
+          />
 
-          {result.id && (
-            <Link
-              href={`/transactions/${result.id}`}
-              className="mt-2 inline-block text-sm text-neutral-300 underline hover:text-neutral-100"
-            >
-              See why →
-            </Link>
-          )}
+          {/* Signature Adaptive CAMARA Signal Rail */}
+          <AdaptiveSignalRail
+            signalsChecked={result?.signals_checked}
+            isInFlight={inFlight}
+            hasEvaluated={Boolean(result)}
+            signalReasoning={result?.signal_reasoning}
+          />
 
-          <button
-            onClick={() => setStage("form")}
-            className="mt-4 block text-sm text-neutral-500 underline hover:text-neutral-300"
-          >
-            Send another transfer
-          </button>
+          {/* Verdict and Forensic Risk Decomposition */}
+          {result && <DecisionReveal decisionData={result} />}
         </div>
-      )}
+      </div>
+
+      {/* Bottom Area: Collapsible Judge Presentation Mode */}
+      <div className="mt-10">
+        <JudgeDemoDock
+          onLoadPreset={handleLoadPreset}
+          onExecutionStart={handleScenarioStart}
+          onExecutionComplete={handleScenarioComplete}
+          onError={(msg) => setError(msg)}
+          disabled={inFlight}
+        />
+      </div>
     </main>
   );
 }

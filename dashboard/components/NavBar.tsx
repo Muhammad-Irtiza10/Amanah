@@ -17,6 +17,7 @@ const HEALTH_POLL_INTERVAL_MS = 20000;
 export default function NavBar() {
   const pathname = usePathname();
   const [apiConnected, setApiConnected] = useState<boolean | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -36,9 +37,10 @@ export default function NavBar() {
     };
   }, []);
 
+
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[#090a0b]/92 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <header className="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[#090a0b]/95 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
         {/* Brand identity */}
         <div className="flex items-center gap-3">
           <Link
@@ -60,9 +62,9 @@ export default function NavBar() {
           </Link>
         </div>
 
-        {/* Navigation links */}
+        {/* Desktop Navigation links (hidden on mobile) */}
         <nav
-          className="flex items-center gap-1 overflow-x-auto text-xs font-medium"
+          className="hidden md:flex items-center gap-1 text-xs font-medium"
           aria-label="Main Navigation"
         >
           {LINKS.map((link) => {
@@ -74,7 +76,7 @@ export default function NavBar() {
                 aria-current={active ? "page" : undefined}
                 className={`whitespace-nowrap rounded-md px-3 py-1.5 transition-all ${
                   active
-                    ? "border border-neutral-700/80 bg-neutral-800/80 text-white shadow-sm"
+                    ? "border border-neutral-700/80 bg-neutral-800/80 text-white shadow-sm font-medium"
                     : "border border-transparent text-neutral-400 hover:border-neutral-800 hover:bg-neutral-900/60 hover:text-neutral-200"
                 }`}
               >
@@ -84,8 +86,8 @@ export default function NavBar() {
           })}
         </nav>
 
-        {/* Real system health status */}
-        <div className="hidden items-center sm:flex">
+        {/* Right side: Real system health status & mobile menu toggle */}
+        <div className="flex items-center gap-2.5">
           <div
             role="status"
             aria-live="polite"
@@ -106,17 +108,69 @@ export default function NavBar() {
             ) : apiConnected ? (
               <>
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.6)]" />
-                <span className="text-neutral-300">Amanah API · Online</span>
+                <span className="text-neutral-300">
+                  <span className="hidden sm:inline">Amanah API · </span>Online
+                </span>
               </>
             ) : (
               <>
                 <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-                <span className="text-amber-400/90">Amanah API · Offline</span>
+                <span className="text-amber-400/90">
+                  <span className="hidden sm:inline">Amanah API · </span>Offline
+                </span>
               </>
             )}
           </div>
+
+          {/* Mobile menu disclosure toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="flex h-8 w-8 items-center justify-center rounded border border-neutral-800 bg-neutral-900/80 text-neutral-400 transition-colors hover:text-white md:hidden"
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? (
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <path d="M4 4L12 12M12 4L4 12" strokeLinecap="round" />
+              </svg>
+            ) : (
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <path d="M3 5H13M3 8H13M3 11H13" strokeLinecap="round" />
+              </svg>
+            )}
+          </button>
         </div>
       </div>
+
+      {/* Mobile navigation drawer / disclosure */}
+      {mobileMenuOpen && (
+        <div className="border-t border-[var(--border-subtle)] bg-[#090a0b]/98 px-4 py-3 md:hidden">
+          <nav className="flex flex-col gap-1 text-sm font-medium" aria-label="Mobile Navigation">
+            {LINKS.map((link) => {
+              const active = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-current={active ? "page" : undefined}
+                  className={`flex items-center justify-between rounded-lg px-3.5 py-2.5 transition-colors ${
+                    active
+                      ? "border border-neutral-700/80 bg-neutral-800/80 text-white font-semibold"
+                      : "text-neutral-400 hover:bg-neutral-900 hover:text-neutral-200"
+                  }`}
+                >
+                  <span>{link.label}</span>
+                  {active && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
