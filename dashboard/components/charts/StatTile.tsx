@@ -1,8 +1,32 @@
-export function StatTile({ label, value }: { label: string; value: string }) {
+type Tone = "neutral" | "good" | "warn" | "critical";
+
+const TONE_ACCENT: Record<Tone, string> = {
+  neutral: "var(--border-elevated)",
+  good: "var(--decision-approve)",
+  warn: "var(--decision-step-up)",
+  critical: "var(--decision-block)",
+};
+
+export function StatTile({
+  label,
+  value,
+  tone = "neutral",
+}: {
+  label: string;
+  value: string;
+  tone?: Tone;
+}) {
   return (
-    <div className="rounded-lg border border-neutral-800 bg-neutral-900 p-4">
-      <p className="text-xs tracking-wide text-neutral-500 uppercase">{label}</p>
-      <p className="mt-1 text-2xl font-semibold text-neutral-100">{value}</p>
+    <div
+      className="group rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4 transition-colors hover:border-[var(--border-elevated)]"
+      style={{ borderTopColor: TONE_ACCENT[tone], borderTopWidth: "2px" }}
+    >
+      <p className="font-mono text-[11px] tracking-wide text-[var(--text-muted)] uppercase">
+        {label}
+      </p>
+      <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-[var(--text-primary)]">
+        {value}
+      </p>
     </div>
   );
 }

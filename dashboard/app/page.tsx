@@ -27,11 +27,14 @@ export default async function LandingPage() {
     <main>
       {/* Hero */}
       <section className="mx-auto max-w-4xl px-4 pt-16 pb-12 text-center">
-        <p className="mb-3 text-sm tracking-widest text-emerald-400 uppercase">
-          MENA Ignite 2026 — Secure Fintech & Anti-Fraud
-        </p>
-        <h1 className="mb-4 text-4xl font-bold text-neutral-100 sm:text-5xl">Amanah</h1>
-        <p className="mx-auto mb-8 max-w-2xl text-lg text-neutral-400">
+        <div className="mb-4 flex items-center justify-center gap-2 font-mono text-xs tracking-widest text-emerald-400 uppercase">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.6)]" />
+          MENA Ignite 2026 · Secure Fintech &amp; Anti-Fraud
+        </div>
+        <h1 className="text-balance font-mono text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl">
+          AMANAH
+        </h1>
+        <p className="mx-auto mt-5 mb-8 max-w-2xl text-lg text-[var(--text-secondary)]">
           An AI agent that sits between a bank transaction and approval — reading live
           telecom-network signals, not just transaction history, to catch SIM-swap fraud
           before pilgrims and remittance senders lose their money.
@@ -39,13 +42,13 @@ export default async function LandingPage() {
         <div className="flex justify-center gap-3">
           <Link
             href="/decisions"
-            className="rounded bg-emerald-600 px-5 py-2.5 font-medium text-white hover:bg-emerald-500"
+            className="rounded-md bg-emerald-600 px-5 py-2.5 font-medium text-white shadow-sm transition-all hover:bg-emerald-500 active:scale-[0.98]"
           >
             See live decisions
           </Link>
           <Link
             href="/verify"
-            className="rounded border border-neutral-700 px-5 py-2.5 font-medium text-neutral-200 hover:bg-neutral-900"
+            className="rounded-md border border-[var(--border-elevated)] bg-[var(--surface-elevated)] px-5 py-2.5 font-medium text-[var(--text-primary)] transition-all hover:border-[var(--border-active)] hover:bg-[var(--surface-interactive)] active:scale-[0.98]"
           >
             Try the demo
           </Link>
@@ -57,18 +60,26 @@ export default async function LandingPage() {
         <section className="mx-auto max-w-4xl px-4 pb-16">
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             <StatTile label="Decisions logged" value={String(stats.total)} />
-            <StatTile label="Block rate" value={`${(stats.blockRate * 100).toFixed(0)}%`} />
-            <StatTile label="Step-up rate" value={`${(stats.stepUpRate * 100).toFixed(0)}%`} />
+            <StatTile
+              label="Block rate"
+              value={`${(stats.blockRate * 100).toFixed(0)}%`}
+              tone="critical"
+            />
+            <StatTile
+              label="Step-up rate"
+              value={`${(stats.stepUpRate * 100).toFixed(0)}%`}
+              tone="warn"
+            />
             <StatTile label="Avg risk score" value={stats.avgRiskScore.toFixed(2)} />
           </div>
         </section>
       )}
 
       {/* The problem */}
-      <section className="border-t border-neutral-900 bg-neutral-950/60">
+      <section className="border-t border-[var(--border-subtle)] bg-[var(--surface-elevated)]/40">
         <div className="mx-auto max-w-4xl px-4 py-14">
-          <h2 className="mb-3 text-xl font-semibold text-neutral-100">The problem</h2>
-          <p className="max-w-2xl text-neutral-400">
+          <h2 className="mb-3 text-xl font-semibold text-[var(--text-primary)]">The problem</h2>
+          <p className="max-w-2xl text-[var(--text-secondary)]">
             Pilgrims and remittance senders in MENA are disproportionately targeted by
             SIM-swap fraud while roaming — an attacker swaps the victim&apos;s SIM, then
             drains their account before anyone notices. Traditional fraud systems only see
@@ -80,16 +91,19 @@ export default async function LandingPage() {
 
       {/* How it works */}
       <section className="mx-auto max-w-4xl px-4 py-14">
-        <h2 className="mb-8 text-xl font-semibold text-neutral-100">How it works</h2>
+        <h2 className="mb-8 text-xl font-semibold text-[var(--text-primary)]">How it works</h2>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-stretch sm:gap-2">
           {PIPELINE.map((step, i) => (
             <div key={step.title} className="flex flex-1 items-center gap-2">
-              <div className="flex-1 rounded-lg border border-neutral-800 bg-neutral-900 p-4">
-                <p className="mb-1 text-sm font-medium text-neutral-100">{step.title}</p>
-                <p className="text-xs text-neutral-500">{step.desc}</p>
+              <div className="group flex-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4 transition-colors hover:border-[var(--border-elevated)] hover:bg-[var(--surface-interactive)]">
+                <p className="mb-1 font-mono text-[10px] tracking-widest text-[var(--text-muted)] uppercase">
+                  {String(i + 1).padStart(2, "0")}
+                </p>
+                <p className="mb-1 text-sm font-medium text-[var(--text-primary)]">{step.title}</p>
+                <p className="text-xs text-[var(--text-secondary)]">{step.desc}</p>
               </div>
               {i < PIPELINE.length - 1 && (
-                <span className="hidden text-neutral-700 sm:block">→</span>
+                <span className="hidden text-[var(--text-muted)] sm:block">→</span>
               )}
             </div>
           ))}
@@ -97,19 +111,22 @@ export default async function LandingPage() {
       </section>
 
       {/* The 5 signals */}
-      <section className="border-t border-neutral-900 bg-neutral-950/60">
+      <section className="border-t border-[var(--border-subtle)] bg-[var(--surface-elevated)]/40">
         <div className="mx-auto max-w-4xl px-4 py-14">
-          <h2 className="mb-1 text-xl font-semibold text-neutral-100">
+          <h2 className="mb-1 text-xl font-semibold text-[var(--text-primary)]">
             Five live CAMARA signals
           </h2>
-          <p className="mb-8 text-sm text-neutral-500">
+          <p className="mb-8 text-sm text-[var(--text-muted)]">
             More than most teams use — via Nokia Network-as-Code
           </p>
           <div className="grid gap-4 sm:grid-cols-2">
             {SIGNALS.map((s) => (
-              <div key={s.name} className="rounded-lg border border-neutral-800 p-4">
-                <p className="mb-1 text-sm font-medium text-neutral-200">{s.name}</p>
-                <p className="text-xs text-neutral-500">{s.desc}</p>
+              <div
+                key={s.name}
+                className="rounded-lg border border-[var(--border-subtle)] p-4 transition-colors hover:border-[var(--border-elevated)] hover:bg-[var(--surface-elevated)]"
+              >
+                <p className="mb-1 text-sm font-medium text-[var(--text-primary)]">{s.name}</p>
+                <p className="text-xs text-[var(--text-muted)]">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -118,13 +135,13 @@ export default async function LandingPage() {
 
       {/* Differentiators */}
       <section className="mx-auto max-w-4xl px-4 py-14">
-        <h2 className="mb-8 text-xl font-semibold text-neutral-100">
+        <h2 className="mb-8 text-xl font-semibold text-[var(--text-primary)]">
           Why it&apos;s not a black box
         </h2>
         <div className="grid gap-6 sm:grid-cols-2">
           <div>
             <p className="mb-1 text-sm font-medium text-emerald-400">Two ML branches, not one</p>
-            <p className="text-sm text-neutral-500">
+            <p className="text-sm text-[var(--text-secondary)]">
               A supervised stacking ensemble (XGBoost + Random Forest + MLP) catches known
               fraud patterns; an unsupervised autoencoder catches novel fraud the ensemble
               has never seen — by how badly it reconstructs the transaction.
@@ -132,14 +149,14 @@ export default async function LandingPage() {
           </div>
           <div>
             <p className="mb-1 text-sm font-medium text-emerald-400">Every decision is explained</p>
-            <p className="text-sm text-neutral-500">
+            <p className="text-sm text-[var(--text-secondary)]">
               SHAP attributions for the ensemble, per-feature reconstruction error for the
               autoencoder — visible on every transaction, not just in a report.
             </p>
           </div>
           <div>
             <p className="mb-1 text-sm font-medium text-emerald-400">An AI agent decides, not a form</p>
-            <p className="text-sm text-neutral-500">
+            <p className="text-sm text-[var(--text-secondary)]">
               LangGraph, backed by Groq (with a Gemini fallback), decides which of the 5
               signals are worth checking per transaction — a small transfer to a known
               beneficiary needs less scrutiny than a large one to someone new.
@@ -147,7 +164,7 @@ export default async function LandingPage() {
           </div>
           <div>
             <p className="mb-1 text-sm font-medium text-emerald-400">Degrades gracefully</p>
-            <p className="text-sm text-neutral-500">
+            <p className="text-sm text-[var(--text-secondary)]">
               Cached fallback responses mean a sandbox rate limit or network hiccup never
               takes the system down — live in production, live in this demo.
             </p>

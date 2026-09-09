@@ -9,7 +9,7 @@ import {
   summaryStats,
 } from "@/lib/analytics";
 import { fetchTransactions } from "@/lib/api";
-import { CATEGORICAL, STATUS_COLORS } from "@/lib/chartColors";
+import { ACCENT, BRANCH_COLORS, STATUS_COLORS } from "@/lib/chartColors";
 
 const DECISION_LABELS: Record<string, string> = {
   approve: "Approve",
@@ -21,12 +21,6 @@ const BRANCH_LABELS: Record<string, string> = {
   ensemble: "Ensemble (SHAP)",
   autoencoder: "Autoencoder",
   velocity: "Velocity (structuring)",
-};
-
-const BRANCH_COLORS: Record<string, string> = {
-  ensemble: CATEGORICAL.blue,
-  autoencoder: CATEGORICAL.orange,
-  velocity: CATEGORICAL.aqua,
 };
 
 export default async function AnalyticsPage() {
@@ -41,27 +35,53 @@ export default async function AnalyticsPage() {
   const flaggedCount = flaggedBranches.reduce((sum, b) => sum + b.count, 0);
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="mb-1 text-2xl font-semibold text-neutral-100">Analytics</h1>
-      <p className="mb-6 text-sm text-neutral-500">
-        Aggregated across {stats.total} transaction{stats.total === 1 ? "" : "s"}
-      </p>
+    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      {/* Header — matches Live Decisions' convention */}
+      <div className="flex flex-col gap-2 border-b border-[var(--border-subtle)] pb-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              <h1 className="font-mono text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl">
+                Analytics · Fraud Operations
+              </h1>
+            </div>
+            <p className="mt-1 text-xs text-[var(--text-secondary)] sm:text-sm">
+              Aggregated across {stats.total} transaction{stats.total === 1 ? "" : "s"} — decision mix,
+              engine attribution, and signal-check frequency.
+            </p>
+          </div>
+          <span className="rounded border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)]">
+            Trailing 500
+          </span>
+        </div>
+      </div>
 
-      <div className="mb-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+      <div className="my-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <StatTile label="Total transactions" value={String(stats.total)} />
-        <StatTile label="Block rate" value={`${(stats.blockRate * 100).toFixed(0)}%`} />
-        <StatTile label="Step-up rate" value={`${(stats.stepUpRate * 100).toFixed(0)}%`} />
+        <StatTile
+          label="Block rate"
+          value={`${(stats.blockRate * 100).toFixed(0)}%`}
+          tone="critical"
+        />
+        <StatTile
+          label="Step-up rate"
+          value={`${(stats.stepUpRate * 100).toFixed(0)}%`}
+          tone="warn"
+        />
         <StatTile label="Avg risk score" value={stats.avgRiskScore.toFixed(2)} />
       </div>
 
-      <div className="mb-6 rounded-lg border border-neutral-800 bg-neutral-900 p-4">
-        <h2 className="mb-4 text-sm text-neutral-400">Decisions over the last 14 days</h2>
+      <div className="mb-6 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4">
+        <h2 className="mb-4 font-mono text-sm text-[var(--text-secondary)]">
+          Decisions over the last 14 days
+        </h2>
         <DailyTrendChart data={daily} />
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
-        <div className="rounded-lg border border-neutral-800 bg-neutral-900 p-4">
-          <h2 className="mb-4 text-sm text-neutral-400">Decision breakdown</h2>
+        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4">
+          <h2 className="mb-4 font-mono text-sm text-[var(--text-secondary)]">Decision breakdown</h2>
           <BarList
             rows={decisions.map((d) => ({
               label: DECISION_LABELS[d.decision],
@@ -71,27 +91,31 @@ export default async function AnalyticsPage() {
           />
         </div>
 
-        <div className="rounded-lg border border-neutral-800 bg-neutral-900 p-4">
-          <h2 className="mb-1 text-sm text-neutral-400">Driving branch (flagged only)</h2>
-          <p className="mb-4 text-xs text-neutral-600">
+        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4">
+          <h2 className="mb-1 font-mono text-sm text-[var(--text-secondary)]">
+            Driving branch (flagged only)
+          </h2>
+          <p className="mb-4 font-mono text-xs text-[var(--text-muted)]">
             {flaggedCount} of {stats.total} needed scrutiny — which branch raised it
           </p>
           <BarList
             rows={flaggedBranches.map((b) => ({
               label: BRANCH_LABELS[b.branch],
               value: b.count,
-              color: BRANCH_COLORS[b.branch],
+              color: BRANCH_COLORS[b.branch as keyof typeof BRANCH_COLORS],
             }))}
           />
         </div>
 
-        <div className="rounded-lg border border-neutral-800 bg-neutral-900 p-4 sm:col-span-2">
-          <h2 className="mb-4 text-sm text-neutral-400">Signals checked (frequency)</h2>
+        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4 sm:col-span-2">
+          <h2 className="mb-4 font-mono text-sm text-[var(--text-secondary)]">
+            Signals checked (frequency)
+          </h2>
           <BarList
             rows={signals.map((s) => ({
               label: s.signal.replace(/_/g, " "),
               value: s.count,
-              color: CATEGORICAL.blue,
+              color: ACCENT,
             }))}
           />
         </div>

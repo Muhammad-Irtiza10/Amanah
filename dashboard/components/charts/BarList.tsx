@@ -19,7 +19,7 @@ export function BarList({
   const max = Math.max(...rows.map((r) => r.value), 1);
 
   if (rows.length === 0) {
-    return <p className="text-sm text-neutral-500">No data yet.</p>;
+    return <p className="font-mono text-sm text-[var(--text-muted)]">No data yet.</p>;
   }
 
   return (
@@ -34,15 +34,15 @@ export function BarList({
             onMouseLeave={() => setHovered(null)}
           >
             <div className="mb-1 flex items-baseline justify-between text-sm">
-              <span className="text-neutral-300">{row.label}</span>
+              <span className="font-mono text-[var(--text-secondary)]">{row.label}</span>
               <span
-                className="tabular-nums text-neutral-200 transition-opacity"
+                className="font-mono tabular-nums text-[var(--text-primary)] transition-opacity"
                 style={{ opacity: dimmed ? 0.5 : 1 }}
               >
                 {formatValue(row.value)}
               </span>
             </div>
-            <div className="h-2 rounded-full bg-neutral-800">
+            <div className="h-2 rounded-full bg-[var(--surface-interactive)]">
               <div
                 className="h-2 rounded-full transition-all"
                 style={{
