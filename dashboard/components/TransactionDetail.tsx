@@ -7,6 +7,7 @@ import EngineBranchBadge from "@/components/EngineBranchBadge";
 import SignalIndicator from "@/components/SignalIndicator";
 import VelocityHistoryBadge from "@/components/VelocityHistoryBadge";
 import ReasoningTrace from "@/components/ReasoningTrace";
+import EvidenceSourceBadge from "@/components/EvidenceSourceBadge";
 
 
 const ALL_CAMARA_SIGNALS = [
@@ -33,6 +34,7 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
     signals_checked,
     signal_reasoning,
     velocity,
+    signal_provenance,
   } = transaction;
 
   const requestedSet = new Set(signals_checked);
@@ -234,6 +236,7 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {ALL_CAMARA_SIGNALS.map((sig) => {
             const isRequested = requestedSet.has(sig.id);
+            const source = isRequested && signal_provenance ? signal_provenance[sig.id] : undefined;
             return (
               <div
                 key={sig.id}
@@ -260,13 +263,19 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
                 <p className="mt-2 text-[11px] text-neutral-400">
                   {sig.desc}
                 </p>
+                {isRequested && (
+                  <div className="mt-2.5 pt-2 border-t border-white/5 flex items-center justify-between">
+                    <span className="font-mono text-[10px] text-neutral-500">Source:</span>
+                    <EvidenceSourceBadge source={source} size="xs" showMissingLabel />
+                  </div>
+                )}
               </div>
             );
           })}
         </div>
 
         <p className="mt-3 text-[11px] text-neutral-500 font-mono">
-          Note: Signals selected by LangGraph router based on risk context. Does not convey per-signal carrier latency or execution provenance.
+          Note: Signals selected by LangGraph router based on risk context. Evidence provenance reflects execution origin (Nokia NaC live vs. simulated fallback).
         </p>
       </section>
 

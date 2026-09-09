@@ -213,6 +213,7 @@ export default function DecisionFeed({
                     {/* Compact Signal Footprint */}
                     <SignalFootprint
                       signalsChecked={txn.signals_checked}
+                      signalProvenance={txn.signal_provenance}
                       size="sm"
                     />
 

@@ -103,16 +103,37 @@ def decide_signals(state: dict) -> dict:
     return {**state, "signals_to_check": signals, "signal_reasoning": result.get("reasoning", "")}
 
 
-def _fetch_with_fallback(live_fn, cache_fn, phone_number: str) -> dict:
-    """Try the live NaC call; fall back to the cached response if it errors
-    (SDK-based calls raise; raw-REST calls return an {"error": ...} dict)."""
+_USABLE_CAMARA_KEYS = {"latestSimChange", "swapped", "latestDeviceChange", "roaming", "reachable"}
+
+
+def _is_usable_signal_payload(data: object) -> bool:
+    """Validate that a signal response is a non-empty dict without an error field
+    and containing at least one recognized CAMARA evidence attribute."""
+    if not isinstance(data, dict) or not data or "error" in data:
+        return False
+    return any(k in data for k in _USABLE_CAMARA_KEYS)
+
+
+def _fetch_with_fallback(live_fn, cache_fn, phone_number: str) -> tuple[dict, str]:
+    """Try the live NaC call; fall back to the simulator response if it errors
+    or returns an unusable/error/malformed payload.
+    Returns (data, source) where source is 'live_nac', 'simulated_fallback', or 'unavailable'.
+    """
     try:
-        result = live_fn(phone_number)
+        live_result = live_fn(phone_number)
+        if _is_usable_signal_payload(live_result):
+            return live_result, "live_nac"
     except Exception:
-        return cache_fn(phone_number)
-    if isinstance(result, dict) and "error" in result:
-        return cache_fn(phone_number)
-    return result
+        pass
+
+    try:
+        cache_result = cache_fn(phone_number)
+        if _is_usable_signal_payload(cache_result):
+            return cache_result, "simulated_fallback"
+    except Exception:
+        pass
+
+    return {}, "unavailable"
 
 
 _FETCHERS = {
@@ -126,17 +147,27 @@ _FETCHERS = {
 def fetch_signals(state: dict) -> dict:
     phone_number = state["transaction"]["phone_number"]
     signals = {}
+    signal_provenance = {}
 
-    for name in state["signals_to_check"]:
+    for name in state.get("signals_to_check", []):
         if name == "number_verification":
-            signals["number_verification"] = {"verified": cache_fallback.verify_number_cached(phone_number)}
+            try:
+                verified = cache_fallback.verify_number_cached(phone_number)
+                signals["number_verification"] = {"verified": verified}
+                signal_provenance["number_verification"] = "simulated_fallback"
+            except Exception:
+                signals["number_verification"] = {"verified": False}
+                signal_provenance["number_verification"] = "unavailable"
             continue
         if name not in _FETCHERS:
             continue
         live_fn, cache_fn, result_key = _FETCHERS[name]
-        signals[result_key] = _fetch_with_fallback(live_fn, cache_fn, phone_number)
+        data, source = _fetch_with_fallback(live_fn, cache_fn, phone_number)
+        if source != "unavailable" and data:
+            signals[result_key] = data
+        signal_provenance[name] = source
 
-    return {**state, "signals": signals}
+    return {**state, "signals": signals, "signal_provenance": signal_provenance}
 
 
 def run_risk_engine(state: dict) -> dict:
@@ -256,13 +287,13 @@ def check_velocity(state: dict) -> dict:
     device_recency = features.get("device_swap_recency_hours", DEFAULT_DEVICE_SWAP_RECENCY_HOURS)
 
     if "sim_swap_date" not in signals:
-        sim_result = _fetch_with_fallback(
+        sim_result, _ = _fetch_with_fallback(
             nac_client.get_sim_swap_date, cache_fallback.get_sim_swap_date_cached, phone_number
         )
         if "latestSimChange" in sim_result:
             sim_recency = _hours_since_iso(sim_result["latestSimChange"])
     if "device_swap_date" not in signals:
-        device_result = _fetch_with_fallback(
+        device_result, _ = _fetch_with_fallback(
             nac_client.get_device_swap_date, cache_fallback.get_device_swap_date_cached, phone_number
         )
         if "latestDeviceChange" in device_result:

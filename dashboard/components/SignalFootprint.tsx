@@ -1,4 +1,5 @@
 import React from "react";
+import type { SignalSource } from "@/lib/api";
 
 /**
  * Compact 5-signal CAMARA footprint component.
@@ -8,11 +9,13 @@ import React from "react";
  * DATA INTEGRITY CONTRACT:
  * - High contrast indicates: "Requested" by LangGraph orchestrator.
  * - Subdued style indicates: "Not requested".
- * - Never implies carrier completion, per-signal latency, or network execution status.
+ * - Tooltip reflects truthful evidence provenance when metadata is available.
+ * - Never increases row density or changes compact layout in high-throughput feeds.
  */
 
 interface SignalFootprintProps {
   signalsChecked?: string[];
+  signalProvenance?: Record<string, SignalSource>;
   size?: "sm" | "md";
   className?: string;
 }
@@ -27,6 +30,7 @@ const SIGNALS = [
 
 export default function SignalFootprint({
   signalsChecked = [],
+  signalProvenance,
   size = "sm",
   className = "",
 }: SignalFootprintProps) {
@@ -47,10 +51,20 @@ export default function SignalFootprint({
     >
       {SIGNALS.map((sig) => {
         const isRequested = requestedSet.has(sig.id);
+        const source = isRequested && signalProvenance ? signalProvenance[sig.id] : undefined;
+        const sourceLabel =
+          source === "live_nac"
+            ? " (Nokia NaC)"
+            : source === "simulated_fallback"
+            ? " (Simulated fallback)"
+            : source === "unavailable"
+            ? " (Unavailable)"
+            : "";
+
         return (
           <span
             key={sig.id}
-            title={`${sig.name}: ${isRequested ? "Requested" : "Not requested"}`}
+            title={`${sig.name}: ${isRequested ? `Requested${sourceLabel}` : "Not requested"}`}
             className={`inline-flex items-center justify-center rounded border font-mono tracking-wider transition-colors ${
               isSmall
                 ? "px-1.5 py-0.5 text-[9px]"
