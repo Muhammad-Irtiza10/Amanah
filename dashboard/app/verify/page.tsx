@@ -1,11 +1,13 @@
 "use client";
 
+import { motion } from "framer-motion";
 import React, { useState, type FormEvent } from "react";
 import { submitTransaction, type DecisionResponse, type TransactionRequest } from "@/lib/api";
 import AdaptiveSignalRail from "@/components/verify/AdaptiveSignalRail";
 import TransactionJourney, { type JourneyStageState } from "@/components/verify/TransactionJourney";
 import DecisionReveal from "@/components/verify/DecisionReveal";
 import JudgeDemoDock, { type ScenarioPreset } from "@/components/verify/JudgeDemoDock";
+import { FadeIn } from "@/components/motion/FadeIn";
 
 export default function VerifyPage() {
   // Customer Banking Form State
@@ -96,9 +98,9 @@ export default function VerifyPage() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <main className="mx-auto w-full max-w-[1700px] px-4 py-8 sm:px-6 lg:px-8">
       {/* Page Header */}
-      <div className="mb-8">
+      <FadeIn className="mb-8">
         <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-emerald-400">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
           Secure Remittance Verification Sandbox
@@ -110,26 +112,26 @@ export default function VerifyPage() {
           Simulate high-assurance payments with CAMARA telecom intelligence. Evaluates SIM swap recency,
           device hardware binding, and roaming state via dual-branch ML with velocity structuring protection.
         </p>
-      </div>
+      </FadeIn>
 
       {/* Main Coordinated Workspace Layout */}
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Left Column: Customer Banking Remittance Interface (5 Cols on LG) */}
-        <div className="lg:col-span-5">
-          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-6 shadow-xl">
+        <FadeIn className="lg:col-span-5">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-6 shadow-xl">
             {/* Header: Customer Banking typography */}
             <div className="mb-6 flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
               <div>
-                <h2 className="text-base font-semibold text-neutral-100">
+                <h2 className="text-base font-semibold text-[var(--text-primary)]">
                   Direct Remittance
                 </h2>
-                <p className="text-xs text-neutral-400">
+                <p className="text-xs text-[var(--text-secondary)]">
                   Institutional Cross-Border Transfer
                 </p>
               </div>
               <div className="flex items-center gap-2">
                 {isPresetActive && (
-                  <span className="rounded bg-neutral-800/80 px-2 py-0.5 font-mono text-[10px] text-neutral-400">
+                  <span className="rounded bg-[var(--surface-interactive)]/80 px-2 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
                     Demo preset loaded
                   </span>
                 )}
@@ -142,7 +144,7 @@ export default function VerifyPage() {
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Account Mobile (Subscriber Telemetry Binding) */}
               <div>
-                <label className="block text-xs font-medium text-neutral-300">
+                <label className="block text-xs font-medium text-[var(--text-secondary)]">
                   Account Mobile (Registered SIM)
                 </label>
                 <div className="relative mt-1">
@@ -156,21 +158,21 @@ export default function VerifyPage() {
                       setIsPresetActive(false);
                     }}
                     placeholder="+99999991001"
-                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-secondary)] px-3.5 py-2.5 font-mono text-sm text-neutral-100 placeholder-neutral-500 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 disabled:opacity-50"
+                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-secondary)] px-3.5 py-2.5 font-mono text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 disabled:opacity-50"
                   />
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-neutral-400">
+                <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
                   Registered subscriber number used for CAMARA network verification.
                 </p>
               </div>
 
               {/* Transfer Amount ($ USD) */}
               <div>
-                <label className="block text-xs font-medium text-neutral-300">
+                <label className="block text-xs font-medium text-[var(--text-secondary)]">
                   Transfer Amount ($ USD)
                 </label>
                 <div className="relative mt-1">
-                  <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 font-mono text-sm text-neutral-400">
+                  <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 font-mono text-sm text-[var(--text-secondary)]">
                     $
                   </span>
                   <input
@@ -185,14 +187,14 @@ export default function VerifyPage() {
                       setIsPresetActive(false);
                     }}
                     placeholder="75.00"
-                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-secondary)] pl-8 pr-3.5 py-2.5 font-mono text-sm text-neutral-100 placeholder-neutral-500 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 disabled:opacity-50"
+                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-secondary)] pl-8 pr-3.5 py-2.5 font-mono text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 disabled:opacity-50"
                   />
                 </div>
               </div>
 
               {/* Beneficiary Relationship (Customer Banking Language) */}
               <div>
-                <label className="block text-xs font-medium text-neutral-300">
+                <label className="block text-xs font-medium text-[var(--text-secondary)]">
                   Beneficiary Relationship
                 </label>
                 <div className="mt-1.5 grid grid-cols-2 gap-2">
@@ -206,11 +208,11 @@ export default function VerifyPage() {
                     className={`rounded-lg border px-3.5 py-2.5 text-left transition-all ${
                       !isNewRecipient
                         ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-300 font-medium"
-                        : "border-neutral-800 bg-neutral-900/50 text-neutral-400 hover:border-neutral-700 hover:text-neutral-200"
+                        : "border-[var(--border-subtle)] bg-[var(--surface-elevated)]/50 text-[var(--text-secondary)] hover:border-[var(--border-elevated)] hover:text-[var(--text-primary)]"
                     } disabled:opacity-50`}
                   >
                     <p className="text-xs font-medium">Known Recipient</p>
-                    <p className="text-[11px] text-neutral-400">Established contact</p>
+                    <p className="text-[11px] text-[var(--text-secondary)]">Established contact</p>
                   </button>
 
                   <button
@@ -223,11 +225,11 @@ export default function VerifyPage() {
                     className={`rounded-lg border px-3.5 py-2.5 text-left transition-all ${
                       isNewRecipient
                         ? "border-orange-500/50 bg-orange-500/10 text-orange-300 font-medium"
-                        : "border-neutral-800 bg-neutral-900/50 text-neutral-400 hover:border-neutral-700 hover:text-neutral-200"
+                        : "border-[var(--border-subtle)] bg-[var(--surface-elevated)]/50 text-[var(--text-secondary)] hover:border-[var(--border-elevated)] hover:text-[var(--text-primary)]"
                     } disabled:opacity-50`}
                   >
                     <p className="text-xs font-medium">New Recipient</p>
-                    <p className="text-[11px] text-neutral-400">First-time transfer</p>
+                    <p className="text-[11px] text-[var(--text-secondary)]">First-time transfer</p>
                   </button>
                 </div>
               </div>
@@ -248,7 +250,7 @@ export default function VerifyPage() {
                 >
                   {inFlight ? "Assessing Network Evidence..." : `Send $${formattedAmount}`}
                 </button>
-                <div className="mt-2.5 flex items-center justify-center gap-1.5 text-[11px] text-neutral-400">
+                <div className="mt-2.5 flex items-center justify-center gap-1.5 text-[11px] text-[var(--text-secondary)]">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-500/70" />
                   <span>Protected by Amanah Adaptive Intelligence</span>
                 </div>
@@ -261,17 +263,17 @@ export default function VerifyPage() {
                 <button
                   type="button"
                   onClick={handleResetForm}
-                  className="text-xs text-neutral-400 underline hover:text-neutral-200"
+                  className="text-xs text-[var(--text-secondary)] underline hover:text-[var(--text-primary)]"
                 >
                   Clear & Prepare Another Transfer
                 </button>
               </div>
             )}
           </div>
-        </div>
+        </FadeIn>
 
         {/* Right Column: Amanah Network Intelligence (7 Cols on LG) */}
-        <div className="space-y-6 lg:col-span-7">
+        <FadeIn delay={0.1} className="space-y-6 lg:col-span-7">
           {/* Continuous Connected Journey Timeline */}
           <TransactionJourney
             stageState={journeyState}
@@ -289,8 +291,16 @@ export default function VerifyPage() {
           />
 
           {/* Verdict and Forensic Risk Decomposition */}
-          {result && <DecisionReveal decisionData={result} />}
-        </div>
+          {result && (
+            <motion.div
+              initial={{ opacity: 0, y: 16, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <DecisionReveal decisionData={result} />
+            </motion.div>
+          )}
+        </FadeIn>
       </div>
 
       {/* Bottom Area: Collapsible Judge Presentation Mode */}

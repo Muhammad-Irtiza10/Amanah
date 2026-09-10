@@ -30,7 +30,7 @@ export default function AdaptiveSignalRail({
 
   return (
     <div
-      className={`rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-5 shadow-xl transition-all ${className}`}
+      className={`rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-5 shadow-xl transition-all ${className}`}
     >
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
@@ -51,7 +51,7 @@ export default function AdaptiveSignalRail({
                   : selectedCount === 1
                   ? "border border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
                   : "border border-blue-500/40 bg-blue-500/15 text-blue-300"
-                : "border border-neutral-800 bg-neutral-900 text-neutral-400"
+                : "border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-secondary)]"
             }`}
           >
             {isInFlight
@@ -65,7 +65,7 @@ export default function AdaptiveSignalRail({
 
       {/* Agent Routing Reasoning Banner */}
       {hasEvaluated && signalReasoning && (
-        <div className="mt-3 rounded-lg border border-emerald-500/25 bg-emerald-500/5 px-3 py-2 text-xs text-neutral-300">
+        <div className="mt-3 rounded-lg border border-emerald-500/25 bg-emerald-500/5 px-3 py-2 text-xs text-[var(--text-secondary)]">
           <span className="font-mono font-semibold text-emerald-400">Agent Policy: </span>
           <span>{signalReasoning}</span>
         </div>
@@ -77,17 +77,17 @@ export default function AdaptiveSignalRail({
         <div className="hidden sm:block">
           <div className="grid grid-cols-12 items-center gap-2">
             {/* Left Node: Orchestration Agent */}
-            <div className="col-span-4 flex flex-col items-center justify-center rounded-xl border border-neutral-700/80 bg-neutral-900/90 p-4 text-center shadow-lg">
+            <div className="col-span-4 flex flex-col items-center justify-center rounded-xl border border-[var(--border-elevated)]/80 bg-[var(--surface-elevated)]/90 p-4 text-center shadow-lg">
               <div className="flex h-10 w-10 items-center justify-center rounded-full border border-emerald-500/50 bg-emerald-500/15 text-emerald-400 font-mono text-sm font-bold shadow-[0_0_15px_rgba(16,185,129,0.2)]">
                 AI
               </div>
-              <p className="mt-2 font-mono text-xs font-bold uppercase tracking-wider text-neutral-200">
+              <p className="mt-2 font-mono text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
                 Orchestrator
               </p>
-              <p className="text-[10px] text-neutral-400">
+              <p className="text-[10px] text-[var(--text-secondary)]">
                 LangGraph Router
               </p>
-              <div className="mt-2 rounded bg-neutral-800/80 px-2 py-0.5 font-mono text-[9px] text-neutral-300">
+              <div className="mt-2 rounded bg-[var(--surface-interactive)]/80 px-2 py-0.5 font-mono text-[9px] text-[var(--text-secondary)]">
                 {isInFlight ? "Evaluating risk..." : hasEvaluated ? `${selectedCount} Requested` : "Idle"}
               </div>
             </div>
@@ -151,10 +151,10 @@ export default function AdaptiveSignalRail({
                       isSelected
                         ? "border-emerald-500/50 bg-emerald-500/15 shadow-[0_0_14px_rgba(16,185,129,0.12)] text-white"
                         : isNotRequested
-                        ? "border-neutral-800/40 bg-neutral-900/20 opacity-40 text-neutral-500"
+                        ? "border-[var(--border-subtle)]/40 bg-[var(--surface-elevated)]/20 opacity-40 text-[var(--text-muted)]"
                         : isInFlight
-                        ? "border-neutral-800 bg-neutral-900/40 animate-pulse text-neutral-400"
-                        : "border-neutral-800/80 bg-neutral-900/40 text-neutral-400"
+                        ? "border-[var(--border-subtle)] bg-[var(--surface-elevated)]/40 animate-pulse text-[var(--text-secondary)]"
+                        : "border-[var(--border-subtle)]/80 bg-[var(--surface-elevated)]/40 text-[var(--text-secondary)]"
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
@@ -164,10 +164,10 @@ export default function AdaptiveSignalRail({
                         size="sm"
                       />
                       <div className="flex flex-col">
-                        <span className="font-mono text-xs font-semibold text-neutral-200">
+                        <span className="font-mono text-xs font-semibold text-[var(--text-primary)]">
                           {sig.name}
                         </span>
-                        <span className="text-[10px] text-neutral-400">
+                        <span className="text-[10px] text-[var(--text-secondary)]">
                           {sig.role}
                         </span>
                       </div>
@@ -179,15 +179,15 @@ export default function AdaptiveSignalRail({
                           SELECTED
                         </span>
                       ) : isNotRequested ? (
-                        <span className="font-mono text-[10px] text-neutral-500">
+                        <span className="font-mono text-[10px] text-[var(--text-muted)]">
                           Not requested
                         </span>
                       ) : isInFlight ? (
-                        <span className="font-mono text-[10px] text-neutral-400">
+                        <span className="font-mono text-[10px] text-[var(--text-secondary)]">
                           ...
                         </span>
                       ) : (
-                        <span className="font-mono text-[10px] text-neutral-600">
+                        <span className="font-mono text-[10px] text-[var(--text-muted)]">
                           Standby
                         </span>
                       )}
@@ -201,8 +201,8 @@ export default function AdaptiveSignalRail({
 
         {/* Mobile Viewport Compact Layout (under SM) */}
         <div className="space-y-2 sm:hidden">
-          <div className="mb-2 flex items-center justify-between rounded-lg border border-neutral-800 bg-neutral-900/70 p-2.5">
-            <span className="font-mono text-xs font-bold text-neutral-300">
+          <div className="mb-2 flex items-center justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)]/70 p-2.5">
+            <span className="font-mono text-xs font-bold text-[var(--text-secondary)]">
               Agent Orchestration Status:
             </span>
             <span className="font-mono text-xs text-emerald-400 font-semibold">
@@ -221,13 +221,13 @@ export default function AdaptiveSignalRail({
                   isSelected
                     ? "border-emerald-500/50 bg-emerald-500/15 text-white"
                     : isNotRequested
-                    ? "border-neutral-800/40 bg-neutral-900/20 opacity-40 text-neutral-500"
-                    : "border-neutral-800 bg-neutral-900/40 text-neutral-400"
+                    ? "border-[var(--border-subtle)]/40 bg-[var(--surface-elevated)]/20 opacity-40 text-[var(--text-muted)]"
+                    : "border-[var(--border-subtle)] bg-[var(--surface-elevated)]/40 text-[var(--text-secondary)]"
                 }`}
               >
                 <div className="flex items-center gap-2">
                   <SignalIndicator signal={sig.id} state={isSelected ? "selected" : "idle"} size="sm" />
-                  <span className="font-mono text-xs font-medium text-neutral-200">
+                  <span className="font-mono text-xs font-medium text-[var(--text-primary)]">
                     {sig.name}
                   </span>
                 </div>
@@ -237,11 +237,11 @@ export default function AdaptiveSignalRail({
                       SELECTED
                     </span>
                   ) : isNotRequested ? (
-                    <span className="font-mono text-[10px] text-neutral-500">
+                    <span className="font-mono text-[10px] text-[var(--text-muted)]">
                       Not requested
                     </span>
                   ) : (
-                    <span className="font-mono text-[10px] text-neutral-600">
+                    <span className="font-mono text-[10px] text-[var(--text-muted)]">
                       Standby
                     </span>
                   )}
@@ -253,7 +253,7 @@ export default function AdaptiveSignalRail({
       </div>
 
       {/* Footer explaining Projector Visual Language */}
-      <div className="mt-4 flex items-center justify-between border-t border-white/5 pt-3 font-mono text-[10px] text-neutral-500">
+      <div className="mt-4 flex items-center justify-between border-t border-white/5 pt-3 font-mono text-[10px] text-[var(--text-muted)]">
         <span>CAMARA Open Gateway API Standard</span>
         <span>Downstream: Dual-Branch Risk Engine</span>
       </div>

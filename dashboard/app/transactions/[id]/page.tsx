@@ -18,12 +18,12 @@ export default async function TransactionPage({
   }
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+    <main className="mx-auto max-w-[1400px] px-4 py-8 sm:px-6">
       {/* Navigation Breadcrumb */}
       <div className="mb-6">
         <Link
           href="/decisions"
-          className="inline-flex items-center gap-1.5 font-mono text-xs text-neutral-400 transition-colors hover:text-neutral-200 focus-visible:rounded"
+          className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] focus-visible:rounded"
         >
           <span>←</span>
           <span>Live Decisions</span>

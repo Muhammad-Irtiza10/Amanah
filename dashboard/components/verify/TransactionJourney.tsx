@@ -32,7 +32,7 @@ export default function TransactionJourney({
 
   return (
     <div
-      className={`rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4 shadow-xl ${className}`}
+      className={`rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-4 shadow-xl ${className}`}
     >
       {/* Header & Overall Status */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
@@ -53,7 +53,7 @@ export default function TransactionJourney({
 
       {/* In-Flight Truthful Message */}
       {isProcessing && (
-        <div className="mt-3 flex items-center gap-2 rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-neutral-200">
+        <div className="mt-3 flex items-center gap-2 rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-[var(--text-primary)]">
           <span className="relative flex h-2 w-2 shrink-0">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
@@ -68,8 +68,8 @@ export default function TransactionJourney({
       <div className="mt-4">
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-5 sm:gap-1.5">
           {STAGES.map((stage, idx) => {
-            let stateBadge = "text-neutral-500 border-neutral-800 bg-neutral-900/40";
-            let dotColor = "bg-neutral-600";
+            let stateBadge = "text-[var(--text-muted)] border-[var(--border-subtle)] bg-[var(--surface-elevated)]/40";
+            let dotColor = "bg-[var(--text-muted)]";
             let detail = stage.subtitle;
 
             if (isProcessing) {
@@ -102,16 +102,16 @@ export default function TransactionJourney({
                 className={`relative flex flex-col justify-between rounded-lg border p-2.5 transition-all ${stateBadge}`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] font-bold text-neutral-400">
+                  <span className="font-mono text-[10px] font-bold text-[var(--text-secondary)]">
                     0{idx + 1}
                   </span>
                   <span className={`h-1.5 w-1.5 rounded-full ${dotColor}`} />
                 </div>
                 <div className="mt-1.5">
-                  <p className="font-mono text-xs font-bold text-neutral-100">
+                  <p className="font-mono text-xs font-bold text-[var(--text-primary)]">
                     {stage.title}
                   </p>
-                  <p className="font-mono text-[10px] text-neutral-400">
+                  <p className="font-mono text-[10px] text-[var(--text-secondary)]">
                     {detail}
                   </p>
                 </div>

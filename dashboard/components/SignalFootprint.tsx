@@ -58,7 +58,7 @@ export default function SignalFootprint({
             } ${
               isRequested
                 ? "border-emerald-500/40 bg-emerald-500/15 font-semibold text-emerald-300 shadow-[0_0_8px_rgba(16,185,129,0.15)]"
-                : "border-neutral-800/80 bg-neutral-900/50 text-neutral-600"
+                : "border-[var(--border-subtle)]/80 bg-[var(--surface-elevated)]/50 text-[var(--text-muted)]"
             }`}
           >
             {sig.label}

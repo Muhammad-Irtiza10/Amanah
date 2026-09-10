@@ -1,6 +1,8 @@
 import { BarList } from "@/components/charts/BarList";
 import { DailyTrendChart } from "@/components/charts/DailyTrendChart";
 import { StatTile } from "@/components/charts/StatTile";
+import { FadeIn } from "@/components/motion/FadeIn";
+import { StaggerGroup, StaggerItem } from "@/components/motion/Stagger";
 import {
   branchBreakdown,
   dailyBuckets,
@@ -35,7 +37,7 @@ export default async function AnalyticsPage() {
   const flaggedCount = flaggedBranches.reduce((sum, b) => sum + b.count, 0);
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <main className="mx-auto max-w-[1600px] px-4 py-8 sm:px-6">
       {/* Header — matches Live Decisions' convention */}
       <div className="flex flex-col gap-2 border-b border-[var(--border-subtle)] pb-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -51,36 +53,44 @@ export default async function AnalyticsPage() {
               engine attribution, and signal-check frequency.
             </p>
           </div>
-          <span className="rounded border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)]">
+          <span className="rounded border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)]">
             Trailing 500
           </span>
         </div>
       </div>
 
-      <div className="my-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <StatTile label="Total transactions" value={String(stats.total)} />
-        <StatTile
-          label="Block rate"
-          value={`${(stats.blockRate * 100).toFixed(0)}%`}
-          tone="critical"
-        />
-        <StatTile
-          label="Step-up rate"
-          value={`${(stats.stepUpRate * 100).toFixed(0)}%`}
-          tone="warn"
-        />
-        <StatTile label="Avg risk score" value={stats.avgRiskScore.toFixed(2)} />
-      </div>
+      <StaggerGroup className="my-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <StaggerItem>
+          <StatTile label="Total transactions" value={String(stats.total)} />
+        </StaggerItem>
+        <StaggerItem>
+          <StatTile
+            label="Block rate"
+            value={`${(stats.blockRate * 100).toFixed(0)}%`}
+            tone="critical"
+          />
+        </StaggerItem>
+        <StaggerItem>
+          <StatTile
+            label="Step-up rate"
+            value={`${(stats.stepUpRate * 100).toFixed(0)}%`}
+            tone="warn"
+          />
+        </StaggerItem>
+        <StaggerItem>
+          <StatTile label="Avg risk score" value={stats.avgRiskScore.toFixed(2)} />
+        </StaggerItem>
+      </StaggerGroup>
 
-      <div className="mb-6 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4">
+      <FadeIn className="mb-6 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-4">
         <h2 className="mb-4 font-mono text-sm text-[var(--text-secondary)]">
           Decisions over the last 14 days
         </h2>
         <DailyTrendChart data={daily} />
-      </div>
+      </FadeIn>
 
-      <div className="grid gap-6 sm:grid-cols-2">
-        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4">
+      <StaggerGroup className="grid gap-6 sm:grid-cols-2">
+        <StaggerItem className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-4">
           <h2 className="mb-4 font-mono text-sm text-[var(--text-secondary)]">Decision breakdown</h2>
           <BarList
             rows={decisions.map((d) => ({
@@ -89,9 +99,9 @@ export default async function AnalyticsPage() {
               color: STATUS_COLORS[d.decision],
             }))}
           />
-        </div>
+        </StaggerItem>
 
-        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4">
+        <StaggerItem className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-4">
           <h2 className="mb-1 font-mono text-sm text-[var(--text-secondary)]">
             Driving branch (flagged only)
           </h2>
@@ -105,9 +115,9 @@ export default async function AnalyticsPage() {
               color: BRANCH_COLORS[b.branch as keyof typeof BRANCH_COLORS],
             }))}
           />
-        </div>
+        </StaggerItem>
 
-        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4 sm:col-span-2">
+        <StaggerItem className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-4 sm:col-span-2">
           <h2 className="mb-4 font-mono text-sm text-[var(--text-secondary)]">
             Signals checked (frequency)
           </h2>
@@ -118,8 +128,8 @@ export default async function AnalyticsPage() {
               color: ACCENT,
             }))}
           />
-        </div>
-      </div>
+        </StaggerItem>
+      </StaggerGroup>
     </main>
   );
 }

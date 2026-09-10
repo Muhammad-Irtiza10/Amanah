@@ -202,13 +202,13 @@ export default function JudgeDemoDock({
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="flex items-center gap-2.5 text-left font-mono text-xs font-semibold uppercase tracking-wider text-neutral-200 hover:text-white"
+          className="flex items-center gap-2.5 text-left font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)] hover:text-white"
         >
           <span className="flex h-5 w-5 items-center justify-center rounded border border-emerald-500/40 bg-emerald-500/10 text-[10px] text-emerald-400">
             {isOpen ? "−" : "+"}
           </span>
           <span>Judge Presentation Mode · Demo Scenarios</span>
-          <span className="rounded bg-neutral-800 px-2 py-0.5 text-[10px] text-neutral-400">
+          <span className="rounded bg-[var(--surface-interactive)] px-2 py-0.5 text-[10px] text-[var(--text-secondary)]">
             {SCENARIO_PRESETS.length} Verified Presets
           </span>
         </button>
@@ -259,18 +259,18 @@ export default function JudgeDemoDock({
                   className={`flex flex-col rounded-lg border p-2.5 text-left transition-all ${
                     isCurrent
                       ? "border-emerald-500/60 bg-emerald-500/15 shadow-sm"
-                      : "border-neutral-800 bg-neutral-900/50 hover:border-neutral-700 text-neutral-400 hover:text-neutral-200"
+                      : "border-[var(--border-subtle)] bg-[var(--surface-elevated)]/50 hover:border-[var(--border-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-bold text-neutral-200">
+                    <span className="font-mono text-xs font-bold text-[var(--text-primary)]">
                       Scenario {preset.code}
                     </span>
                     <span className={`rounded border px-1 py-0.2 text-[9px] font-mono font-bold ${badgeColors}`}>
                       {preset.expectedVerdict}
                     </span>
                   </div>
-                  <span className="mt-1 truncate font-mono text-[11px] text-neutral-300">
+                  <span className="mt-1 truncate font-mono text-[11px] text-[var(--text-secondary)]">
                     {preset.category}
                   </span>
                 </button>
@@ -279,13 +279,13 @@ export default function JudgeDemoDock({
           </div>
 
           {/* Active Scenario Detail Card (Only ONE expanded at a time) */}
-          <div className="mt-3 rounded-lg border border-neutral-800/90 bg-[var(--surface-elevated)] p-4 shadow-md">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-800/80 pb-2.5">
+          <div className="mt-3 rounded-lg border border-[var(--border-subtle)]/90 bg-[var(--surface-elevated)] backdrop-blur-md p-4 shadow-md">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)]/80 pb-2.5">
               <div>
-                <span className="font-mono text-xs font-bold text-neutral-200">
+                <span className="font-mono text-xs font-bold text-[var(--text-primary)]">
                   {activePreset.name}
                 </span>
-                <span className="ml-2 font-mono text-[11px] text-neutral-400">
+                <span className="ml-2 font-mono text-[11px] text-[var(--text-secondary)]">
                   ({activePreset.category})
                 </span>
               </div>
@@ -302,22 +302,22 @@ export default function JudgeDemoDock({
               </span>
             </div>
 
-            <p className="mt-2 text-xs leading-relaxed text-neutral-300">
+            <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
               {activePreset.description}
             </p>
 
             {/* Parameter Badges */}
-            <div className="mt-3 flex flex-wrap items-center gap-2 font-mono text-[11px] text-neutral-300">
-              <span className="rounded border border-neutral-800 bg-neutral-900 px-2 py-1">
+            <div className="mt-3 flex flex-wrap items-center gap-2 font-mono text-[11px] text-[var(--text-secondary)]">
+              <span className="rounded border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-2 py-1">
                 Account: <strong className="text-white">{activePreset.phone}</strong>
               </span>
-              <span className="rounded border border-neutral-800 bg-neutral-900 px-2 py-1">
+              <span className="rounded border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-2 py-1">
                 Amount: <strong className="text-white">${activePreset.amount.toFixed(0)}</strong>
               </span>
-              <span className="rounded border border-neutral-800 bg-neutral-900 px-2 py-1">
+              <span className="rounded border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-2 py-1">
                 Simulated Hour: <strong className="text-white">{activePreset.hour}:00 Local</strong>
               </span>
-              <span className="rounded border border-neutral-800 bg-neutral-900 px-2 py-1">
+              <span className="rounded border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-2 py-1">
                 Novelty: <strong className="text-white">{activePreset.novelty}</strong>
               </span>
             </div>
@@ -328,7 +328,7 @@ export default function JudgeDemoDock({
                 type="button"
                 disabled={disabled || Boolean(activeRunningId)}
                 onClick={() => onLoadPreset(activePreset)}
-                className="rounded-lg border border-neutral-700 bg-neutral-800/80 px-4 py-2 font-mono text-xs text-neutral-200 transition-colors hover:bg-neutral-800 disabled:opacity-50"
+                className="rounded-lg border border-[var(--border-elevated)] bg-[var(--surface-interactive)]/80 px-4 py-2 font-mono text-xs text-[var(--text-primary)] transition-colors hover:bg-[var(--surface-interactive)] disabled:opacity-50"
               >
                 Load to Banking Form
               </button>
@@ -344,20 +344,20 @@ export default function JudgeDemoDock({
           </div>
 
           {/* Reset Administrative Control */}
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-neutral-400">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[var(--text-secondary)]">
             <span>Isolation Utilities:</span>
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={() => handleResetHistory("+99999991000")}
-                className="rounded border border-neutral-800 bg-neutral-900 px-2.5 py-1 text-neutral-400 hover:text-white"
+                className="rounded border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-2.5 py-1 text-[var(--text-secondary)] hover:text-white"
               >
                 Reset +99999991000 History
               </button>
               <button
                 type="button"
                 onClick={() => handleResetHistory("+99999991001")}
-                className="rounded border border-neutral-800 bg-neutral-900 px-2.5 py-1 text-neutral-400 hover:text-white"
+                className="rounded border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-2.5 py-1 text-[var(--text-secondary)] hover:text-white"
               >
                 Reset +99999991001 History
               </button>

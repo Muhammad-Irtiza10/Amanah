@@ -88,9 +88,9 @@ const SIGNAL_CATALOG: Record<string, SignalMeta> = {
 
 const STATE_STYLES: Record<SignalState, { container: string; badge: string; dot: string }> = {
   idle: {
-    container: "border-[var(--border-subtle)] bg-neutral-900/40 text-neutral-500 opacity-60",
-    badge: "text-neutral-500",
-    dot: "bg-neutral-600",
+    container: "border-[var(--border-subtle)] bg-[var(--surface-elevated)]/40 text-[var(--text-muted)] opacity-60",
+    badge: "text-[var(--text-muted)]",
+    dot: "bg-[var(--text-muted)]",
   },
   selected: {
     container: "border-[#10b981]/35 bg-[#10b981]/10 text-[#34d399] shadow-sm",

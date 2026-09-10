@@ -7,6 +7,7 @@ import EngineBranchBadge from "@/components/EngineBranchBadge";
 import SignalIndicator from "@/components/SignalIndicator";
 import VelocityHistoryBadge from "@/components/VelocityHistoryBadge";
 import ReasoningTrace from "@/components/ReasoningTrace";
+import { StaggerGroup, StaggerItem } from "@/components/motion/Stagger";
 
 
 const ALL_CAMARA_SIGNALS = [
@@ -42,25 +43,26 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
   const modelRisk = Math.max(ensemble_proba, anomaly_score);
 
   return (
-    <div className="space-y-8">
+    <StaggerGroup className="space-y-8">
       {/* ───────────────────────────────────────────────────────────
           1. CASE HEADER
           ─────────────────────────────────────────────────────────── */}
-      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-6 shadow-xl">
+      <StaggerItem>
+      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-6 shadow-xl">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-[var(--border-subtle)] pb-5">
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-mono text-xs text-neutral-400">
+              <span className="font-mono text-xs text-[var(--text-secondary)]">
                 Audit Record ID
               </span>
-              <span className="font-mono text-xs font-semibold text-neutral-200">
+              <span className="font-mono text-xs font-semibold text-[var(--text-primary)]">
                 #{id.toUpperCase()}
               </span>
             </div>
-            <h1 className="mt-1 font-mono text-xl font-bold tracking-tight text-neutral-100 sm:text-2xl">
+            <h1 className="mt-1 font-mono text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl">
               Forensic Investigation Dossier
             </h1>
-            <p className="text-xs text-neutral-400" suppressHydrationWarning>
+            <p className="text-xs text-[var(--text-secondary)]" suppressHydrationWarning>
               Recorded at{" "}
               <time dateTime={created_at} suppressHydrationWarning>
                 {new Date(created_at).toISOString().replace("T", " ").slice(0, 19)} UTC
@@ -71,7 +73,7 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
           {/* Action Verdict & Badges */}
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex flex-col items-end">
-              <span className="font-mono text-[10px] uppercase text-neutral-500">
+              <span className="font-mono text-[10px] uppercase text-[var(--text-muted)]">
                 Enforcement Disposition
               </span>
               <DecisionStateBadge decision={decision} size="lg" />
@@ -81,17 +83,17 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
 
         {/* Header KPI Row */}
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div className="rounded-lg border border-[var(--border-subtle)] bg-neutral-900/50 p-3">
-            <span className="block font-mono text-[10px] uppercase text-neutral-500">
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)]/50 p-3">
+            <span className="block font-mono text-[10px] uppercase text-[var(--text-muted)]">
               Transfer Amount
             </span>
-            <span className="font-mono text-lg font-bold text-neutral-100">
+            <span className="font-mono text-lg font-bold text-[var(--text-primary)]">
               ${amount.toFixed(2)}
             </span>
           </div>
 
-          <div className="rounded-lg border border-[var(--border-subtle)] bg-neutral-900/50 p-3">
-            <span className="block font-mono text-[10px] uppercase text-neutral-500">
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)]/50 p-3">
+            <span className="block font-mono text-[10px] uppercase text-[var(--text-muted)]">
               {isVelocityDriven ? "Policy-Adjusted Risk" : "Composite Risk Score"}
             </span>
             <span
@@ -106,14 +108,14 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
               {risk_score.toFixed(3)}
             </span>
             {isVelocityDriven && (
-              <span className="mt-0.5 block font-mono text-[10px] text-neutral-400">
+              <span className="mt-0.5 block font-mono text-[10px] text-[var(--text-secondary)]">
                 Model baseline: {modelRisk.toFixed(3)}
               </span>
             )}
           </div>
 
-          <div className="rounded-lg border border-[var(--border-subtle)] bg-neutral-900/50 p-3">
-            <span className="block font-mono text-[10px] uppercase text-neutral-500">
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)]/50 p-3">
+            <span className="block font-mono text-[10px] uppercase text-[var(--text-muted)]">
               Driving Engine Branch
             </span>
             <div className="mt-1">
@@ -121,8 +123,8 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
             </div>
           </div>
 
-          <div className="rounded-lg border border-[var(--border-subtle)] bg-neutral-900/50 p-3">
-            <span className="block font-mono text-[10px] uppercase text-neutral-500">
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)]/50 p-3">
+            <span className="block font-mono text-[10px] uppercase text-[var(--text-muted)]">
               Velocity Persistence
             </span>
             <div className="mt-1">
@@ -131,58 +133,60 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
           </div>
         </div>
       </section>
+      </StaggerItem>
 
       {/* ───────────────────────────────────────────────────────────
           2. BANK CONTEXT (What did the bank know?)
           ─────────────────────────────────────────────────────────── */}
-      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-6 shadow-lg">
+      <StaggerItem>
+      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-6 shadow-lg">
         <div className="border-b border-[var(--border-subtle)] pb-3">
-          <h2 className="font-mono text-sm font-semibold tracking-wide text-neutral-200 uppercase">
+          <h2 className="font-mono text-sm font-semibold tracking-wide text-[var(--text-primary)] uppercase">
             1. Bank Transaction Context
           </h2>
-          <p className="text-xs text-neutral-400">
+          <p className="text-xs text-[var(--text-secondary)]">
             Core financial and account attributes evaluated at transaction ingress.
           </p>
         </div>
 
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {/* Registered Mobile */}
-          <div className="rounded-lg border border-[var(--border-subtle)] bg-neutral-900/40 p-3.5">
-            <span className="block font-mono text-[10px] uppercase text-neutral-500">
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)]/40 p-3.5">
+            <span className="block font-mono text-[10px] uppercase text-[var(--text-muted)]">
               Subscriber Mobile
             </span>
-            <span className="font-mono text-sm font-bold text-neutral-100">
+            <span className="font-mono text-sm font-bold text-[var(--text-primary)]">
               {phone_number}
             </span>
-            <span className="mt-1 block text-[11px] leading-tight text-neutral-400">
+            <span className="mt-1 block text-[11px] leading-tight text-[var(--text-secondary)]">
               Registered subscriber number used for CAMARA network verification.
             </span>
           </div>
 
           {/* Amount */}
-          <div className="rounded-lg border border-[var(--border-subtle)] bg-neutral-900/40 p-3.5">
-            <span className="block font-mono text-[10px] uppercase text-neutral-500">
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)]/40 p-3.5">
+            <span className="block font-mono text-[10px] uppercase text-[var(--text-muted)]">
               Remittance Amount
             </span>
-            <span className="font-mono text-sm font-bold text-neutral-100">
+            <span className="font-mono text-sm font-bold text-[var(--text-primary)]">
               ${amount.toFixed(2)}
             </span>
-            <span className="mt-1 block text-[11px] text-neutral-400">
+            <span className="mt-1 block text-[11px] text-[var(--text-secondary)]">
               Nominal outbound transfer value.
             </span>
           </div>
 
           {/* Transaction Hour */}
-          <div className="rounded-lg border border-[var(--border-subtle)] bg-neutral-900/40 p-3.5">
-            <span className="block font-mono text-[10px] uppercase text-neutral-500">
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)]/40 p-3.5">
+            <span className="block font-mono text-[10px] uppercase text-[var(--text-muted)]">
               Transaction Timing
             </span>
-            <span className="font-mono text-sm font-bold text-neutral-100">
+            <span className="font-mono text-sm font-bold text-[var(--text-primary)]">
               {String(hour_of_day).padStart(2, "0")}:00 local
             </span>
             <span
               className={`mt-1 block text-[11px] ${
-                isUnusualHour ? "text-amber-400/90 font-medium" : "text-neutral-400"
+                isUnusualHour ? "text-amber-400/90 font-medium" : "text-[var(--text-secondary)]"
               }`}
             >
               {isUnusualHour ? "Unusual-hour context (00:00–06:00)" : "Typical-hour context"}
@@ -190,16 +194,16 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
           </div>
 
           {/* Beneficiary Novelty */}
-          <div className="rounded-lg border border-[var(--border-subtle)] bg-neutral-900/40 p-3.5">
-            <span className="block font-mono text-[10px] uppercase text-neutral-500">
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)]/40 p-3.5">
+            <span className="block font-mono text-[10px] uppercase text-[var(--text-muted)]">
               Beneficiary Novelty
             </span>
-            <span className="font-mono text-sm font-bold text-neutral-100">
+            <span className="font-mono text-sm font-bold text-[var(--text-primary)]">
               {beneficiary_novelty.toFixed(2)}
             </span>
             <span
               className={`mt-1 block text-[11px] ${
-                isNovelBeneficiary ? "text-amber-400/90 font-medium" : "text-neutral-400"
+                isNovelBeneficiary ? "text-amber-400/90 font-medium" : "text-[var(--text-secondary)]"
               }`}
             >
               {isNovelBeneficiary
@@ -209,22 +213,24 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
           </div>
         </div>
       </section>
+      </StaggerItem>
 
       {/* ───────────────────────────────────────────────────────────
           3. NETWORK EVIDENCE REQUEST (What did the agent request?)
           ─────────────────────────────────────────────────────────── */}
-      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-6 shadow-lg">
+      <StaggerItem>
+      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-6 shadow-lg">
         <div className="border-b border-[var(--border-subtle)] pb-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="font-mono text-sm font-semibold tracking-wide text-neutral-200 uppercase">
+              <h2 className="font-mono text-sm font-semibold tracking-wide text-[var(--text-primary)] uppercase">
                 2. Requested Network Evidence
               </h2>
-              <p className="text-xs text-neutral-400">
+              <p className="text-xs text-[var(--text-secondary)]">
                 All 5 supported CAMARA signal types are displayed as the available evidence surface.
               </p>
             </div>
-            <div className="rounded bg-neutral-800/80 px-2.5 py-1 font-mono text-xs text-emerald-400 border border-emerald-500/20">
+            <div className="rounded bg-[var(--surface-interactive)]/80 px-2.5 py-1 font-mono text-xs text-emerald-400 border border-emerald-500/20">
               {signals_checked.length} of 5 Signals Requested
             </div>
           </div>
@@ -240,7 +246,7 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
                 className={`rounded-lg border p-3.5 transition-all ${
                   isRequested
                     ? "border-emerald-500/40 bg-emerald-500/10 shadow-[0_0_12px_rgba(16,185,129,0.1)]"
-                    : "border-neutral-800/80 bg-neutral-900/30 opacity-60"
+                    : "border-[var(--border-subtle)]/80 bg-[var(--surface-elevated)]/30 opacity-60"
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -251,13 +257,13 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
                   />
                   <span
                     className={`font-mono text-[10px] font-semibold uppercase ${
-                      isRequested ? "text-emerald-400" : "text-neutral-500"
+                      isRequested ? "text-emerald-400" : "text-[var(--text-muted)]"
                     }`}
                   >
                     {isRequested ? "Requested" : "Not requested"}
                   </span>
                 </div>
-                <p className="mt-2 text-[11px] text-neutral-400">
+                <p className="mt-2 text-[11px] text-[var(--text-secondary)]">
                   {sig.desc}
                 </p>
               </div>
@@ -265,20 +271,22 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
           })}
         </div>
 
-        <p className="mt-3 text-[11px] text-neutral-500 font-mono">
+        <p className="mt-3 text-[11px] text-[var(--text-muted)] font-mono">
           Note: Signals selected by LangGraph router based on risk context. Does not convey per-signal carrier latency or execution provenance.
         </p>
       </section>
+      </StaggerItem>
 
       {/* ───────────────────────────────────────────────────────────
           4. DUAL-BRANCH RISK ENGINE (What did the ML models score?)
           ─────────────────────────────────────────────────────────── */}
-      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-6 shadow-lg">
+      <StaggerItem>
+      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-6 shadow-lg">
         <div className="border-b border-[var(--border-subtle)] pb-3">
-          <h2 className="font-mono text-sm font-semibold tracking-wide text-neutral-200 uppercase">
+          <h2 className="font-mono text-sm font-semibold tracking-wide text-[var(--text-primary)] uppercase">
             3. Dual-Branch Risk Engine
           </h2>
-          <p className="text-xs text-neutral-400">
+          <p className="text-xs text-[var(--text-secondary)]">
             Parallel scoring by supervised classification and unsupervised anomaly reconstruction.
           </p>
         </div>
@@ -289,7 +297,7 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
             className={`rounded-lg border p-4.5 transition-all ${
               driving_branch === "ensemble"
                 ? "border-blue-500/50 bg-blue-500/10 shadow-[0_0_15px_rgba(59,130,246,0.15)]"
-                : "border-[var(--border-subtle)] bg-neutral-900/40"
+                : "border-[var(--border-subtle)] bg-[var(--surface-elevated)]/40"
             }`}
           >
             <div className="flex items-center justify-between">
@@ -297,7 +305,7 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
                 <span className="font-mono text-xs font-bold text-blue-400 uppercase">
                   Supervised Stacking Ensemble
                 </span>
-                <span className="block text-[10px] font-mono text-neutral-400">
+                <span className="block text-[10px] font-mono text-[var(--text-secondary)]">
                   XGBoost + RF + MLP → Logistic Regression
                 </span>
               </div>
@@ -309,12 +317,12 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
             </div>
 
             <div className="mt-4 flex items-baseline justify-between border-t border-white/5 pt-3">
-              <span className="text-xs text-neutral-400">Ensemble Probability</span>
-              <span className="font-mono text-xl font-bold text-neutral-100">
+              <span className="text-xs text-[var(--text-secondary)]">Ensemble Probability</span>
+              <span className="font-mono text-xl font-bold text-[var(--text-primary)]">
                 {ensemble_proba.toFixed(3)}
               </span>
             </div>
-            <p className="mt-1 text-[11px] text-neutral-400">
+            <p className="mt-1 text-[11px] text-[var(--text-secondary)]">
               Evaluates known fraud pattern signatures against historical training distributions.
             </p>
           </div>
@@ -324,7 +332,7 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
             className={`rounded-lg border p-4.5 transition-all ${
               driving_branch === "autoencoder"
                 ? "border-orange-500/50 bg-orange-500/10 shadow-[0_0_15px_rgba(249,115,22,0.15)]"
-                : "border-[var(--border-subtle)] bg-neutral-900/40"
+                : "border-[var(--border-subtle)] bg-[var(--surface-elevated)]/40"
             }`}
           >
             <div className="flex items-center justify-between">
@@ -332,7 +340,7 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
                 <span className="font-mono text-xs font-bold text-orange-400 uppercase">
                   Autoencoder Anomaly Detector
                 </span>
-                <span className="block text-[10px] font-mono text-neutral-400">
+                <span className="block text-[10px] font-mono text-[var(--text-secondary)]">
                   Latent Reconstruction Error vs Distribution Threshold
                 </span>
               </div>
@@ -344,12 +352,12 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
             </div>
 
             <div className="mt-4 flex items-baseline justify-between border-t border-white/5 pt-3">
-              <span className="text-xs text-neutral-400">Anomaly Score</span>
-              <span className="font-mono text-xl font-bold text-neutral-100">
+              <span className="text-xs text-[var(--text-secondary)]">Anomaly Score</span>
+              <span className="font-mono text-xl font-bold text-[var(--text-primary)]">
                 {anomaly_score.toFixed(3)}
               </span>
             </div>
-            <p className="mt-1 text-[11px] text-neutral-400">
+            <p className="mt-1 text-[11px] text-[var(--text-secondary)]">
               Catches zero-day, unlabelled, or out-of-distribution behavioral shifts where supervised models lack priors.
             </p>
           </div>
@@ -359,41 +367,43 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
         {isVelocityDriven ? (
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-teal-500/30 bg-teal-500/10 p-3.5 font-mono text-xs">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-neutral-300">
+              <span className="text-[var(--text-secondary)]">
                 Model Risk: <strong className="text-white">{modelRisk.toFixed(3)}</strong>
               </span>
-              <span className="text-neutral-500">→</span>
+              <span className="text-[var(--text-muted)]">→</span>
               <span className="text-amber-300">
                 Policy-Adjusted Final Risk: <strong className="text-white font-bold">{risk_score.toFixed(3)}</strong>
               </span>
             </div>
-            <span className="text-neutral-300">
+            <span className="text-[var(--text-secondary)]">
               Enforcement Driver: <strong className="text-teal-300">Velocity Policy</strong>
             </span>
           </div>
         ) : (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-neutral-800 bg-neutral-900/60 p-3 font-mono text-xs">
-            <span className="text-neutral-400">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)]/60 p-3 font-mono text-xs">
+            <span className="text-[var(--text-secondary)]">
               Resolved Risk Score: <strong className="text-white">{risk_score.toFixed(3)}</strong>
             </span>
-            <span className="text-neutral-400">
+            <span className="text-[var(--text-secondary)]">
               Enforcement Driver: <strong className="text-emerald-400">{driving_branch}</strong>
             </span>
           </div>
         )}
       </section>
+      </StaggerItem>
 
       {/* ───────────────────────────────────────────────────────────
           5. VELOCITY & STRUCTURING POLICY (Did velocity change it?)
           ─────────────────────────────────────────────────────────── */}
-      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-6 shadow-lg">
+      <StaggerItem>
+      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-6 shadow-lg">
         <div className="border-b border-[var(--border-subtle)] pb-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="font-mono text-sm font-semibold tracking-wide text-neutral-200 uppercase">
+              <h2 className="font-mono text-sm font-semibold tracking-wide text-[var(--text-primary)] uppercase">
                 4. Velocity Policy & Structuring Check
               </h2>
-              <p className="text-xs text-neutral-400">
+              <p className="text-xs text-[var(--text-secondary)]">
                 Analysis of rapid sequential smurfing attempts across the subscriber temporal window.
               </p>
             </div>
@@ -403,29 +413,29 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
 
         {/* Velocity Metrics Grid */}
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <div className="rounded-lg border border-[var(--border-subtle)] bg-neutral-900/40 p-3">
-            <span className="block font-mono text-[10px] uppercase text-neutral-500">
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)]/40 p-3">
+            <span className="block font-mono text-[10px] uppercase text-[var(--text-muted)]">
               Window Count
             </span>
-            <span className="font-mono text-base font-bold text-neutral-200">
+            <span className="font-mono text-base font-bold text-[var(--text-primary)]">
               {velocity?.count ?? 0} transfers
             </span>
           </div>
 
-          <div className="rounded-lg border border-[var(--border-subtle)] bg-neutral-900/40 p-3">
-            <span className="block font-mono text-[10px] uppercase text-neutral-500">
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)]/40 p-3">
+            <span className="block font-mono text-[10px] uppercase text-[var(--text-muted)]">
               Cumulative Amount
             </span>
-            <span className="font-mono text-base font-bold text-neutral-200">
+            <span className="font-mono text-base font-bold text-[var(--text-primary)]">
               ${(velocity?.total_amount ?? 0).toFixed(2)}
             </span>
           </div>
 
-          <div className="rounded-lg border border-[var(--border-subtle)] bg-neutral-900/40 p-3 col-span-2 sm:col-span-1">
-            <span className="block font-mono text-[10px] uppercase text-neutral-500">
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)]/40 p-3 col-span-2 sm:col-span-1">
+            <span className="block font-mono text-[10px] uppercase text-[var(--text-muted)]">
               Evaluation Window
             </span>
-            <span className="font-mono text-base font-bold text-neutral-200">
+            <span className="font-mono text-base font-bold text-[var(--text-primary)]">
               {velocity?.window_minutes !== undefined && velocity?.window_minutes !== null
                 ? velocity.window_minutes === 60
                   ? "60 minutes / 1 hour"
@@ -452,81 +462,88 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
             </p>
           </div>
         ) : (
-          <div className="mt-4 rounded-lg border border-neutral-800 bg-neutral-900/30 p-3.5 text-xs text-neutral-400">
-            <span className="font-medium text-neutral-300">
+          <div className="mt-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)]/30 p-3.5 text-xs text-[var(--text-secondary)]">
+            <span className="font-medium text-[var(--text-secondary)]">
               Velocity Status: Normal.{" "}
             </span>
             {velocity?.note ?? "Velocity parameters remain within permissible historical limits. No policy escalation triggered."}
           </div>
         )}
       </section>
+      </StaggerItem>
 
       {/* ───────────────────────────────────────────────────────────
           6. MODEL EVIDENCE TRACE (SHAP Attribution)
           ─────────────────────────────────────────────────────────── */}
+      <StaggerItem>
       <section className="space-y-2">
         <div className="px-1">
-          <h2 className="font-mono text-sm font-semibold tracking-wide text-neutral-200 uppercase">
+          <h2 className="font-mono text-sm font-semibold tracking-wide text-[var(--text-primary)] uppercase">
             5. Model Evidence Trace
           </h2>
-          <p className="text-xs text-neutral-400">
+          <p className="text-xs text-[var(--text-secondary)]">
             Ranked SHAP feature attributions and autoencoder reconstruction error ratio.
           </p>
         </div>
         <ReasoningTrace transaction={transaction} />
       </section>
+      </StaggerItem>
 
       {/* ───────────────────────────────────────────────────────────
           7. AGENT SIGNAL-SELECTION RATIONALE
           ─────────────────────────────────────────────────────────── */}
-      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-6 shadow-lg">
+      <StaggerItem>
+      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-6 shadow-lg">
         <div className="border-b border-[var(--border-subtle)] pb-3">
-          <h2 className="font-mono text-sm font-semibold tracking-wide text-neutral-200 uppercase">
+          <h2 className="font-mono text-sm font-semibold tracking-wide text-[var(--text-primary)] uppercase">
             6. Agent Signal-Selection Rationale
           </h2>
-          <p className="text-xs text-neutral-400">
+          <p className="text-xs text-[var(--text-secondary)]">
             Application-generated reasoning returned by Amanah LangGraph orchestrator.
           </p>
         </div>
 
-        <div className="mt-4 rounded-lg border border-neutral-800/80 bg-neutral-900/50 p-4">
-          <p className="font-mono text-xs leading-relaxed text-neutral-200">
+        <div className="mt-4 rounded-lg border border-[var(--border-subtle)]/80 bg-[var(--surface-elevated)]/50 p-4">
+          <p className="font-mono text-xs leading-relaxed text-[var(--text-primary)]">
             {signal_reasoning || "No explicit rationale logged for this transaction."}
           </p>
         </div>
       </section>
+      </StaggerItem>
 
       {/* ───────────────────────────────────────────────────────────
           8. FINAL DECISION & AUDIT RECORD
           ─────────────────────────────────────────────────────────── */}
-      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-6 shadow-lg">
+      <StaggerItem>
+      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-6 shadow-lg">
         <div className="border-b border-[var(--border-subtle)] pb-3">
-          <h2 className="font-mono text-sm font-semibold tracking-wide text-neutral-200 uppercase">
+          <h2 className="font-mono text-sm font-semibold tracking-wide text-[var(--text-primary)] uppercase">
             7. Final Decision & Audit Record
           </h2>
-          <p className="text-xs text-neutral-400">
+          <p className="text-xs text-[var(--text-secondary)]">
             Auditable disposition summary for institutional fraud operations.
           </p>
         </div>
 
-        <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-lg border border-neutral-800 bg-neutral-900/40 p-4">
+        <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)]/40 p-4">
           <div>
-            <span className="block font-mono text-xs text-neutral-400">
+            <span className="block font-mono text-xs text-[var(--text-secondary)]">
               Audit Record ID: #{id}
             </span>
-            <span className="block text-xs text-neutral-500">
+            <span className="block text-xs text-[var(--text-muted)]">
               Network Footprint: {signals_checked.length} of 5 signals requested · Engine Branch: {driving_branch}
             </span>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="font-mono text-xs text-neutral-400">
+            <span className="font-mono text-xs text-[var(--text-secondary)]">
               Final Verdict:
             </span>
             <DecisionStateBadge decision={decision} size="md" />
           </div>
         </div>
       </section>
-    </div>
+      </StaggerItem>
+    </StaggerGroup>
   );
 }

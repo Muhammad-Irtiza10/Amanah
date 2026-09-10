@@ -40,8 +40,8 @@ const STATUS_MAP: Record<string, StatusConfig> = {
     label: "History Unavailable",
     shortLabel: "Unavailable",
     description: "Historical transaction velocity is unavailable",
-    classes: "border-neutral-700 bg-neutral-800/60 text-neutral-400",
-    dotColor: "bg-neutral-500",
+    classes: "border-[var(--border-elevated)] bg-[var(--surface-interactive)]/60 text-[var(--text-secondary)]",
+    dotColor: "bg-[var(--text-muted)]",
   },
 };
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useRef, useState, useMemo } from "react";
 import { fetchTransactions, type TransactionRecord, type Decision } from "@/lib/api";
@@ -124,7 +125,7 @@ export default function DecisionFeed({
   return (
     <div className="space-y-3">
       {/* Feed Status & Truthful State Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-neutral-400">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[var(--text-secondary)]">
         <div className="flex items-center gap-2">
           {fetchState === "fetching" ? (
             <>
@@ -145,32 +146,38 @@ export default function DecisionFeed({
             </>
           )}
         </div>
-        <div className="text-[11px] text-neutral-500">
+        <div className="text-[11px] text-[var(--text-muted)]">
           Showing {filteredTransactions.length} of {transactions.length} loaded records
         </div>
       </div>
 
       {/* Main Feed Container */}
       {filteredTransactions.length === 0 ? (
-        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-8 text-center">
-          <p className="font-mono text-sm text-neutral-400">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-8 text-center">
+          <p className="font-mono text-sm text-[var(--text-secondary)]">
             {transactions.length === 0
               ? "No transactions recorded in current feed."
               : "No transactions match the selected filter criteria."}
           </p>
-          <p className="mt-1 text-xs text-neutral-500">
+          <p className="mt-1 text-xs text-[var(--text-muted)]">
             Transactions submitted via Verification Sandbox or API will appear in real time.
           </p>
         </div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] shadow-lg">
+        <div className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md shadow-lg">
           <div className="divide-y divide-[var(--border-subtle)]" role="feed" aria-busy={fetchState === "fetching"}>
             {filteredTransactions.map((txn) => {
               const isNewlyArrived = newlyArrivedIds.has(txn.id);
 
               return (
-                <Link
+                <motion.div
                   key={txn.id}
+                  layout
+                  initial={{ opacity: 0, y: -10, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                >
+                <Link
                   href={`/transactions/${txn.id}`}
                   className={`group relative flex flex-col gap-3 p-4 transition-all hover:bg-[var(--surface-interactive)] sm:flex-row sm:items-center sm:justify-between ${
                     isNewlyArrived
@@ -184,25 +191,25 @@ export default function DecisionFeed({
                     {/* Timestamp & ID */}
                     <div className="flex flex-col">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-[11px] text-neutral-400" suppressHydrationWarning>
+                        <span className="font-mono text-[11px] text-[var(--text-secondary)]" suppressHydrationWarning>
                           {new Date(txn.created_at).toLocaleTimeString([], {
                             hour: "2-digit",
                             minute: "2-digit",
                             second: "2-digit",
                           })}
                         </span>
-                        <span className="font-mono text-[10px] text-neutral-500">
+                        <span className="font-mono text-[10px] text-[var(--text-muted)]">
                           #{txn.id.slice(0, 8).toUpperCase()}
                         </span>
                       </div>
-                      <span className="font-mono text-sm font-semibold tracking-tight text-neutral-200 group-hover:text-white">
+                      <span className="font-mono text-sm font-semibold tracking-tight text-[var(--text-primary)] group-hover:text-white">
                         {txn.phone_number}
                       </span>
                     </div>
 
                     {/* Amount */}
                     <div className="sm:ml-auto md:ml-2">
-                      <span className="font-mono text-sm font-bold text-neutral-100">
+                      <span className="font-mono text-sm font-bold text-[var(--text-primary)]">
                         ${txn.amount.toFixed(2)}
                       </span>
                     </div>
@@ -233,7 +240,7 @@ export default function DecisionFeed({
 
                   {/* Right: Risk Score & Decision Badge */}
                   <div className="flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-2 sm:border-t-0 sm:pt-0">
-                    <span className="font-mono text-xs text-neutral-400">
+                    <span className="font-mono text-xs text-[var(--text-secondary)]">
                       risk{" "}
                       <span
                         className={`font-semibold ${
@@ -256,7 +263,7 @@ export default function DecisionFeed({
 
                     {/* Chevron Indicator */}
                     <svg
-                      className="hidden h-4 w-4 text-neutral-500 transition-transform group-hover:translate-x-0.5 group-hover:text-neutral-300 sm:block"
+                      className="hidden h-4 w-4 text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--text-secondary)] sm:block"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -271,6 +278,7 @@ export default function DecisionFeed({
                     </svg>
                   </div>
                 </Link>
+                </motion.div>
               );
             })}
           </div>

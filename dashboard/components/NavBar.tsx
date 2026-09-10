@@ -39,8 +39,8 @@ export default function NavBar() {
 
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[#090a0b]/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
+    <header className="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md">
+      <div className="mx-auto flex max-w-[1700px] items-center justify-between px-4 py-3 sm:px-6">
         {/* Brand identity */}
         <div className="flex items-center gap-3">
           <Link
@@ -52,10 +52,10 @@ export default function NavBar() {
               A
             </div>
             <div className="flex flex-col">
-              <span className="font-mono text-sm font-semibold tracking-wider text-neutral-100">
+              <span className="font-mono text-sm font-semibold tracking-wider text-[var(--text-primary)]">
                 AMANAH
               </span>
-              <span className="text-[9px] font-mono tracking-widest text-neutral-400 uppercase">
+              <span className="text-[9px] font-mono tracking-widest text-[var(--text-muted)] uppercase">
                 Network Intelligence
               </span>
             </div>
@@ -76,8 +76,8 @@ export default function NavBar() {
                 aria-current={active ? "page" : undefined}
                 className={`whitespace-nowrap rounded-md px-3 py-1.5 transition-all ${
                   active
-                    ? "border border-neutral-700/80 bg-neutral-800/80 text-white shadow-sm font-medium"
-                    : "border border-transparent text-neutral-400 hover:border-neutral-800 hover:bg-neutral-900/60 hover:text-neutral-200"
+                    ? "border border-[var(--border-active)] bg-[var(--surface-interactive)] text-[var(--text-primary)] shadow-sm font-medium"
+                    : "border border-transparent text-[var(--text-secondary)] hover:border-[var(--border-subtle)] hover:bg-[var(--surface-interactive)] hover:text-[var(--text-primary)]"
                 }`}
               >
                 {link.label}
@@ -91,7 +91,7 @@ export default function NavBar() {
           <div
             role="status"
             aria-live="polite"
-            className="flex items-center gap-2 rounded-full border border-neutral-800/80 bg-neutral-900/60 px-2.5 py-1 text-[11px] font-mono text-neutral-400"
+            className="flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-interactive)] px-2.5 py-1 text-[11px] font-mono text-[var(--text-secondary)]"
             title={
               apiConnected === true
                 ? "Amanah HTTP API endpoint is responsive (GET /health)"
@@ -102,13 +102,13 @@ export default function NavBar() {
           >
             {apiConnected === null ? (
               <>
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-neutral-500" />
-                <span className="text-neutral-400">Connecting…</span>
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--text-muted)]" />
+                <span className="text-[var(--text-secondary)]">Connecting…</span>
               </>
             ) : apiConnected ? (
               <>
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.6)]" />
-                <span className="text-neutral-300">
+                <span className="text-[var(--text-secondary)]">
                   <span className="hidden sm:inline">Amanah API · </span>Online
                 </span>
               </>
@@ -126,7 +126,7 @@ export default function NavBar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="flex h-8 w-8 items-center justify-center rounded border border-neutral-800 bg-neutral-900/80 text-neutral-400 transition-colors hover:text-white md:hidden"
+            className="flex h-8 w-8 items-center justify-center rounded border border-[var(--border-subtle)] bg-[var(--surface-interactive)] text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] md:hidden"
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileMenuOpen}
           >
@@ -145,7 +145,7 @@ export default function NavBar() {
 
       {/* Mobile navigation drawer / disclosure */}
       {mobileMenuOpen && (
-        <div className="border-t border-[var(--border-subtle)] bg-[#090a0b]/98 px-4 py-3 md:hidden">
+        <div className="border-t border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md px-4 py-3 md:hidden">
           <nav className="flex flex-col gap-1 text-sm font-medium" aria-label="Mobile Navigation">
             {LINKS.map((link) => {
               const active = pathname === link.href;
@@ -157,8 +157,8 @@ export default function NavBar() {
                   aria-current={active ? "page" : undefined}
                   className={`flex items-center justify-between rounded-lg px-3.5 py-2.5 transition-colors ${
                     active
-                      ? "border border-neutral-700/80 bg-neutral-800/80 text-white font-semibold"
-                      : "text-neutral-400 hover:bg-neutral-900 hover:text-neutral-200"
+                      ? "border border-[var(--border-active)] bg-[var(--surface-interactive)] text-[var(--text-primary)] font-semibold"
+                      : "text-[var(--text-secondary)] hover:bg-[var(--surface-interactive)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   <span>{link.label}</span>

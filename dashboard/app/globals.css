@@ -1,23 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  /* Canvas & Elevated Surfaces */
-  --background: #090a0b;
-  --foreground: #f3f4f6;
-  --surface-elevated: #0f1215;
-  --surface-secondary: #15191e;
-  --surface-interactive: #1a2027;
-  --surface-terminal: #0a110d;
+  /* Desert Night brand anchors */
+  --brand-ink: #13332b;
+  --brand-emerald: #0e5b4a;
+  --brand-emerald-bright: #10b981;
+  --brand-gold: #c09a2e;
 
-  /* Structural Borders */
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-elevated: rgba(255, 255, 255, 0.14);
-  --border-active: rgba(255, 255, 255, 0.24);
+  /* Canvas & Elevated (glass) Surfaces */
+  --background: #0c211b;
+  --foreground: #f3f1e6;
+  --surface-elevated: rgba(19, 51, 43, 0.55);
+  --surface-secondary: rgba(14, 91, 74, 0.16);
+  --surface-interactive: rgba(192, 154, 46, 0.10);
+  --surface-terminal: #081714;
+
+  /* Structural Borders (glass edge glow) */
+  --border-subtle: rgba(224, 199, 122, 0.14);
+  --border-elevated: rgba(14, 91, 74, 0.5);
+  --border-active: rgba(192, 154, 46, 0.55);
 
   /* Typography Colors */
-  --text-primary: #f3f4f6;
-  --text-secondary: #9ca3af;
-  --text-muted: #6b7280;
+  --text-primary: #f3f1e6;
+  --text-secondary: #a9b8b0;
+  --text-muted: #71827a;
   --text-telemetry: #34d399;
 
   /* Decision States & Semantics */
@@ -25,16 +31,16 @@
   --decision-approve-surface: rgba(16, 185, 129, 0.10);
   --decision-approve-border: rgba(16, 185, 129, 0.32);
 
-  --decision-step-up: #f59e0b;
-  --decision-step-up-surface: rgba(245, 158, 11, 0.10);
-  --decision-step-up-border: rgba(245, 158, 11, 0.32);
+  --decision-step-up: #c09a2e;
+  --decision-step-up-surface: rgba(192, 154, 46, 0.10);
+  --decision-step-up-border: rgba(192, 154, 46, 0.35);
 
-  --decision-block: #ef4444;
-  --decision-block-surface: rgba(239, 68, 68, 0.10);
-  --decision-block-border: rgba(239, 68, 68, 0.32);
+  --decision-block: #e2574c;
+  --decision-block-surface: rgba(226, 87, 76, 0.10);
+  --decision-block-border: rgba(226, 87, 76, 0.32);
 
   /* Network Intelligence Accents */
-  --network-idle: rgba(255, 255, 255, 0.05);
+  --network-idle: rgba(224, 199, 122, 0.06);
   --network-active: #10b981;
   --network-active-surface: rgba(16, 185, 129, 0.08);
   --network-active-border: rgba(16, 185, 129, 0.25);
@@ -68,15 +74,33 @@
   --color-text-muted: var(--text-muted);
   --color-text-telemetry: var(--text-telemetry);
 
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-emerald: var(--brand-emerald);
+  --color-brand-emerald-bright: var(--brand-emerald-bright);
+  --color-brand-gold: var(--brand-gold);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(ellipse 1200px 800px at 50% -10%, rgba(14, 91, 74, 0.28), transparent 60%),
+    radial-gradient(ellipse 900px 600px at 100% 100%, rgba(192, 154, 46, 0.08), transparent 55%),
+    var(--background);
+  background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   letter-spacing: -0.011em;
+}
+
+/* Reusable glassmorphism panel: semi-transparent ink surface, soft blur, thin glow edge */
+.glass-panel {
+  background: var(--surface-elevated);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 0 0 1px rgba(192, 154, 46, 0.05), 0 24px 48px -28px rgba(0, 0, 0, 0.7);
 }
 
 /* Accessibility: High-contrast focus indicator */
@@ -95,4 +119,35 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Hero network-node ambient pulse */
+@keyframes pulse-node {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.text-glow-emerald {
+  text-shadow: 0 0 28px rgba(16, 185, 129, 0.45), 0 0 6px rgba(52, 211, 153, 0.25);
+}
+
+/* Agent-core centerpiece: glow halo pulse + subtle sway (not a full spin) */
+@keyframes agent-core-glow {
+  0%, 100% { opacity: 0.55; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+@keyframes agent-core-sway {
+  0%, 100% { transform: rotate(-3deg) scale(1); }
+  50% { transform: rotate(3deg) scale(1.03); }
+}
+
+/* Cinematic entry reveal */
+@keyframes entry-star-in {
+  0% { opacity: 0; transform: scale(0.4) rotate(-25deg); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes entry-word-in {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
 }

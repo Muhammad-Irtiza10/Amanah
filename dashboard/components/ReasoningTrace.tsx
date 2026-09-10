@@ -67,18 +67,18 @@ export default function ReasoningTrace({ transaction }: { transaction: Transacti
           <span className="h-2.5 w-2.5 rounded-full bg-red-500/80" />
           <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
-          <span className="ml-2 font-mono text-xs text-neutral-400">
+          <span className="ml-2 font-mono text-xs text-[var(--text-secondary)]">
             amanah · model evidence trace (SHAP attribution)
           </span>
         </div>
-        <span className="font-mono text-[10px] text-neutral-500 uppercase">
+        <span className="font-mono text-[10px] text-[var(--text-muted)] uppercase">
           Stacking Meta-Classifier
         </span>
       </div>
 
       <p
         className={`mb-4 font-mono text-sm font-bold ${
-          DECISION_COLOR[transaction.decision] ?? "text-neutral-200"
+          DECISION_COLOR[transaction.decision] ?? "text-[var(--text-primary)]"
         }`}
       >
         TXN #{transaction.id.slice(0, 8).toUpperCase()} — {transaction.decision.toUpperCase()} (risk{" "}
@@ -91,7 +91,7 @@ export default function ReasoningTrace({ transaction }: { transaction: Transacti
           const positive = pct >= 0;
           return (
             <div key={feature} className="flex items-baseline justify-between gap-4">
-              <span className={positive ? "text-neutral-200" : "text-neutral-400"}>
+              <span className={positive ? "text-[var(--text-primary)]" : "text-[var(--text-secondary)]"}>
                 {describeFeature(feature, transaction.features[feature])}
               </span>
               <span
@@ -111,7 +111,7 @@ export default function ReasoningTrace({ transaction }: { transaction: Transacti
       <div className="border-t border-white/5 pt-3">
         <p
           className={`font-mono text-xs ${
-            ae.is_anomaly ? "text-amber-400 font-medium" : "text-neutral-400"
+            ae.is_anomaly ? "text-amber-400 font-medium" : "text-[var(--text-secondary)]"
           }`}
         >
           {ae.is_anomaly
