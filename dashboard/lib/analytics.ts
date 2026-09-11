@@ -77,6 +77,12 @@ export function signalFrequency(transactions: TransactionRecord[]): SignalCount[
     .sort((a, b) => b.count - a.count);
 }
 
+// UTC calendar day, matching dailyBuckets' bucketing convention.
+export function todayCount(transactions: TransactionRecord[]): number {
+  const todayKey = new Date().toISOString().slice(0, 10);
+  return transactions.filter((t) => t.created_at.slice(0, 10) === todayKey).length;
+}
+
 export interface SummaryStats {
   total: number;
   blockRate: number;

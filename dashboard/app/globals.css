@@ -145,6 +145,54 @@ body {
   50% { transform: rotate(3deg) scale(1.03); }
 }
 
+/* Specular highlight sweeping across the gem's facets (clipped to the
+   silhouette inside the SVG, so it never smears over the empty corners). */
+@keyframes gem-sheen {
+  0%, 6%    { transform: translateX(0); opacity: 0; }
+  14%       { opacity: 1; }
+  52%       { opacity: 1; }
+  64%, 100% { transform: translateX(300px); opacity: 0; }
+}
+
+/* Dust motes drifting through the light shafts — what actually makes
+   volumetric light read as volumetric. */
+@keyframes mote-drift {
+  0%   { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0; }
+  12%  { opacity: var(--mote-peak, 0.7); }
+  88%  { opacity: var(--mote-peak, 0.7); }
+  100% { transform: translate3d(var(--mote-dx, 24px), -160px, 0) scale(1.25); opacity: 0; }
+}
+
+/* Shafts breathing so the light feels alive rather than painted on */
+@keyframes beam-breathe {
+  0%, 100% { opacity: 0.78; }
+  50%      { opacity: 1; }
+}
+
+/* Metallic sweep across the wordmark */
+@keyframes wordmark-shine {
+  0%, 100% { background-position: 160% 0; }
+  50%      { background-position: -60% 0; }
+}
+
+.wordmark-shine {
+  background: linear-gradient(
+    100deg,
+    #eae7d8 0%,
+    #eae7d8 36%,
+    #fffdf4 46%,
+    #ffffff 50%,
+    #fffdf4 54%,
+    #eae7d8 64%,
+    #eae7d8 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: wordmark-shine 7s ease-in-out infinite;
+}
+
 /* Cinematic entry reveal */
 @keyframes entry-star-in {
   0% { opacity: 0; transform: scale(0.4) rotate(-25deg); }

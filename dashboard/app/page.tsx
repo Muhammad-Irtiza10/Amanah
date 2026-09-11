@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { StatTile } from "@/components/charts/StatTile";
-import { AgentCore } from "@/components/home/AgentCore";
 import { EntryReveal } from "@/components/home/EntryReveal";
-import { HeroVisual } from "@/components/home/HeroVisual";
+import { GemShowpiece } from "@/components/home/GemShowpiece";
+import { HeroDoorStage } from "@/components/home/HeroDoorStage";
 import { PipelineDiagram } from "@/components/home/PipelineDiagram";
 import { SignalGrid } from "@/components/home/SignalGrid";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { StaggerGroup, StaggerItem } from "@/components/motion/Stagger";
-import { summaryStats } from "@/lib/analytics";
+import { summaryStats, todayCount } from "@/lib/analytics";
 import { fetchTransactions } from "@/lib/api";
 
 const SIGNALS = [
@@ -29,27 +29,24 @@ const PIPELINE = [
 export default async function LandingPage() {
   const transactions = await fetchTransactions(500).catch(() => []);
   const stats = summaryStats(transactions);
+  const today = todayCount(transactions);
 
   return (
     <main>
       <EntryReveal />
 
-      {/* Hero */}
-      <HeroVisual className="mx-auto max-w-[1600px] px-4 pt-16 pb-12 text-center">
+      {/* Hero — pinned for its own scroll range while the doors close */}
+      <HeroDoorStage>
         <StaggerGroup>
-          <StaggerItem className="mb-5 flex justify-center">
-            <AgentCore
-              size={92}
-              readoutLabel={stats.total > 0 ? "Decisions today" : undefined}
-              readoutValue={stats.total > 0 ? String(stats.total) : undefined}
-            />
+          <StaggerItem className="flex justify-center">
+            <GemShowpiece size={230} />
           </StaggerItem>
-          <StaggerItem className="mb-4 flex items-center justify-center gap-2 font-mono text-xs tracking-widest text-emerald-400 uppercase">
+          <StaggerItem className="mt-7 flex items-center justify-center gap-2 font-mono text-xs tracking-widest text-emerald-400 uppercase">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.85)]" />
             MENA Ignite 2026 · Secure Fintech &amp; Anti-Fraud
           </StaggerItem>
           <StaggerItem>
-            <h1 className="text-glow-emerald text-balance font-mono text-5xl font-bold tracking-tight text-[var(--text-primary)] sm:text-6xl">
+            <h1 className="wordmark-shine mt-3 text-balance font-mono text-5xl font-bold tracking-tight drop-shadow-[0_0_30px_rgba(16,185,129,0.45)] sm:text-6xl">
               AMANAH
             </h1>
           </StaggerItem>
@@ -74,39 +71,104 @@ export default async function LandingPage() {
               Try the demo
             </Link>
           </StaggerItem>
+        </StaggerGroup>
+      </HeroDoorStage>
 
-          {/* Live proof strip */}
-          {stats.total > 0 && (
-            <StaggerItem className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
+      {/* Live proof strip — normal document flow, deliberately outside the
+          pinned hero so no scroll-linked transform ever touches it. */}
+      {stats.total > 0 && (
+        <section className="mx-auto max-w-[1600px] px-4 pt-16 pb-4">
+          <StaggerGroup className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            <StaggerItem>
+              <StatTile label="Decisions today" value={String(today)} tone="good" />
+            </StaggerItem>
+            <StaggerItem>
               <StatTile label="Decisions logged" value={String(stats.total)} />
+            </StaggerItem>
+            <StaggerItem>
               <StatTile
                 label="Block rate"
                 value={`${(stats.blockRate * 100).toFixed(0)}%`}
                 tone="critical"
               />
+            </StaggerItem>
+            <StaggerItem>
               <StatTile
                 label="Step-up rate"
                 value={`${(stats.stepUpRate * 100).toFixed(0)}%`}
                 tone="warn"
               />
+            </StaggerItem>
+            <StaggerItem>
               <StatTile label="Avg risk score" value={stats.avgRiskScore.toFixed(2)} />
             </StaggerItem>
-          )}
-        </StaggerGroup>
-      </HeroVisual>
-      <div className="pb-4" />
+          </StaggerGroup>
+        </section>
+      )}
 
       {/* The problem */}
       <section className="border-t border-[var(--border-subtle)] bg-[var(--surface-elevated)]/40 backdrop-blur-xl ring-1 ring-inset ring-white/10">
-        <FadeIn className="mx-auto max-w-[1600px] px-4 py-14">
-          <h2 className="mb-3 text-xl font-semibold text-[var(--text-primary)]">The problem</h2>
-          <p className="max-w-2xl text-[var(--text-secondary)]">
-            Pilgrims and remittance senders in MENA are disproportionately targeted by
-            SIM-swap fraud while roaming — an attacker swaps the victim&apos;s SIM, then
-            drains their account before anyone notices. Traditional fraud systems only see
-            transaction history: amount, time, beneficiary. They never see what&apos;s
-            happening on the phone network itself, which is exactly where this fraud starts.
-          </p>
+        <FadeIn className="mx-auto max-w-6xl px-4 py-20">
+          <div className="grid items-center gap-14 md:grid-cols-2">
+            <div className="border-l-2 border-[var(--decision-block)] pl-6">
+              <p className="mb-3 font-mono text-[11px] tracking-widest text-[var(--text-muted)] uppercase">
+                The problem
+              </p>
+              <h2 className="text-2xl leading-snug font-semibold text-balance text-[var(--text-primary)] sm:text-[1.75rem]">
+                Traditional fraud systems only see{" "}
+                <span className="text-[var(--decision-block)]">half the picture</span>.
+              </h2>
+              <p className="mt-5 text-[var(--text-secondary)]">
+                Pilgrims and remittance senders across MENA are disproportionately targeted by
+                SIM-swap fraud while roaming. An attacker swaps the victim&apos;s SIM, then drains
+                the account before anyone notices.
+              </p>
+              <p className="mt-4 text-[var(--text-secondary)]">
+                Transaction history alone can&apos;t catch any of it — the theft begins on the
+                phone network, which is precisely where those systems are blind.
+              </p>
+            </div>
+
+            {/* Visibility comparison: what each side can actually see */}
+            <div className="grid w-full gap-3">
+              <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)]/60 p-4 opacity-70">
+                <p className="mb-2 font-mono text-[10px] tracking-widest text-[var(--text-muted)] uppercase">
+                  Traditional fraud systems see
+                </p>
+                <ul className="space-y-1.5 text-sm text-[var(--text-secondary)]">
+                  <li className="flex items-center gap-2">
+                    <span className="h-1 w-1 rounded-full bg-[var(--text-muted)]" /> Transfer amount
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="h-1 w-1 rounded-full bg-[var(--text-muted)]" /> Time of day
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="h-1 w-1 rounded-full bg-[var(--text-muted)]" /> Beneficiary history
+                  </li>
+                </ul>
+              </div>
+
+              <div className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-4 shadow-[0_0_28px_rgba(16,185,129,0.15)]">
+                <p className="mb-2 font-mono text-[10px] tracking-widest text-emerald-400 uppercase">
+                  Amanah also sees
+                </p>
+                <ul className="space-y-1.5 text-sm text-[var(--text-primary)]">
+                  <li className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(16,185,129,0.8)]" /> SIM swap recency
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(16,185,129,0.8)]" /> Device swap recency
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(16,185,129,0.8)]" /> Roaming status, live
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(16,185,129,0.8)]" /> Device reachability
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </FadeIn>
       </section>
 
