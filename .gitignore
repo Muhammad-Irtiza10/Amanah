@@ -6,3 +6,6 @@ __pycache__/
 *.pyc
 .venv/
 nac/.pending_auth_state.json
+
+# Design mood-board references — kept locally, not part of the project
+ref_*.jpg
