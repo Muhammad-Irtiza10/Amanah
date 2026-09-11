@@ -39,7 +39,7 @@ export default async function LandingPage() {
       <HeroDoorStage>
         <StaggerGroup>
           <StaggerItem className="flex justify-center">
-            <GemShowpiece size={230} />
+            <GemShowpiece size={300} />
           </StaggerItem>
           <StaggerItem className="mt-7 flex items-center justify-center gap-2 font-mono text-xs tracking-widest text-emerald-400 uppercase">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.85)]" />

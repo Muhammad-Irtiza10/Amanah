@@ -41,6 +41,11 @@ export function HeroDoorStage({
   const skyOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.4]);
 
+  // The nameplate only appears once the doors have essentially met, so the
+  // shut state reads as an inscribed door rather than a blank panel.
+  const nameOpacity = useTransform(scrollYProgress, [0.74, 0.95], [0, 1]);
+  const nameRise = useTransform(scrollYProgress, [0.74, 0.95], [14, 0]);
+
   return (
     <div ref={wrapperRef} className="relative" style={{ height: `${rangeVh}vh` }}>
       <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden">
@@ -70,7 +75,7 @@ export function HeroDoorStage({
 
         {/* Glass panel holding the logo + wordmark, frosting the light behind it */}
         <motion.div
-          className="relative z-10 mx-4 rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-8 py-10 text-center ring-1 ring-white/10 ring-inset backdrop-blur-2xl sm:px-14 sm:py-12"
+          className="relative z-10 mx-4 rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-8 py-10 text-center ring-1 ring-white/10 ring-inset backdrop-blur-2xl sm:px-14 sm:py-12 [@media(max-height:820px)]:py-6"
           style={{
             opacity: contentOpacity,
             boxShadow:
@@ -113,6 +118,32 @@ export function HeroDoorStage({
             }}
           />
         </div>
+
+        {/* Nameplate set into the seam, revealed as the doors meet */}
+        <motion.div
+          className="pointer-events-none absolute inset-x-0 z-30 flex justify-center"
+          style={{ top: "50%", y: "-50%", opacity: nameOpacity }}
+        >
+          <motion.div
+            className="flex items-center gap-5 px-8 py-3"
+            style={{
+              y: nameRise,
+              background:
+                "linear-gradient(180deg, #0a2a21 0%, #06201a 50%, #0a2a21 100%)",
+              borderTop: "1px solid rgba(224,163,41,0.55)",
+              borderBottom: "1px solid rgba(224,163,41,0.55)",
+              boxShadow: "0 0 48px -8px rgba(224,163,41,0.45)",
+            }}
+          >
+            <span className="font-mono text-2xl font-bold tracking-[0.32em] text-[#f3f1e6] sm:text-3xl">
+              AMANAH
+            </span>
+            <span className="text-2xl text-[#e0a329] sm:text-3xl">—</span>
+            <span dir="rtl" lang="ar" className="text-3xl text-[#f3f1e6] sm:text-4xl">
+              أمانة
+            </span>
+          </motion.div>
+        </motion.div>
       </div>
     </div>
   );
