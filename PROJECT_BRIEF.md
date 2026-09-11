@@ -64,7 +64,10 @@ amanah/
 │   ├── components/
 │   │   ├── DecisionFeed.tsx
 │   │   ├── ReasoningTrace.tsx   # the SHAP explanation UI (matches deck slide 6)
-│   │   └── TransactionDetail.tsx
+│   │   ├── TransactionDetail.tsx
+│   │   ├── EvidenceSourceBadge.tsx   # live NaC vs simulated fallback (see 5c)
+│   │   └── verify/
+│   │       └── JudgeDemoDock.tsx     # the 4 demo scenarios A-D (see 5d)
 │   └── lib/api.ts
 ├── demo/
 │   ├── scenarios.py            # scripted end-to-end demo transactions
@@ -78,9 +81,9 @@ amanah/
 
 **STATUS: NaC integration (all 5 CAMARA signals) is DONE — see section 5a for exact
 confirmed function signatures, request/response shapes, and test numbers. Do not
-redo this discovery work.** Remaining Day 1 items: cache_fallback.py needs entries
-for the 4 signals that don't have them yet (see 5a), and the FastAPI health-check
-route if not already done.
+redo this discovery work.** Days 1–5 are complete: `cache_fallback.py` now has
+cached entries for all five signals (see 5a), and the FastAPI `/health` route
+exists.
 
 1. ~~Environment & scaffolding, NaC registration~~ — DONE.
 2. **Days 2–3: Synthetic data + ML models.** [NEXT UP]
@@ -130,6 +133,11 @@ route if not already done.
      needed / blocked.
 
 ### Days 10–12 — Demo hardening
+
+**STATUS: the four scenarios below are DONE — built as the interactive Judge Demo
+Dock on the `/verify` page rather than as a terminal script. See section 5d for the
+presets, their expected verdicts, and how the offline-safety requirement is met.**
+
 6. Build 3–4 scripted demo scenarios in `demo/scenarios.py`:
    - A clean approve (normal pilgrim transaction).
    - A clear block (recent SIM swap + new beneficiary + odd hour — mirrors the "2:14 AM"
@@ -207,11 +215,15 @@ SIM/Device Swap; nested request body)
   `+99999991002` → reachable=true, connectivity=["SMS","DATA"];
   `+99999991003` → reachable=false
 
-**Remaining work on the NaC layer**: `cache_fallback.py` currently only has cached
-entries for Number Verification. Before the demo, add cached entries for the other
-four signals too (SIM Swap, Device Swap, Roaming, Reachability) using the exact
-confirmed test-number responses above, so the live demo never depends on the sandbox
-being reachable/fast enough in front of judges.
+**NaC fallback layer: COMPLETE** (updated 2026-09-11). `cache_fallback.py` now has
+cached entries for all five signals — Number Verification, SIM Swap
+(`check_sim_swap_cached` / `get_sim_swap_date_cached`), Device Swap
+(`check_device_swap_cached` / `get_device_swap_date_cached`), Roaming
+(`check_roaming_status_cached`) and Reachability (`check_reachability_cached`) —
+each returning the exact shape its live `nac/client.py` counterpart returns, built
+from the confirmed test-number responses above. Timestamps are computed relative to
+"now", so cached responses still look fresh whenever the demo runs. A live demo
+therefore never depends on the sandbox being reachable or fast enough.
 
 ## 5b. STATUS: Velocity / structuring detection — IMPLEMENTED
 
@@ -271,7 +283,64 @@ repeat demo run instead of leftover transactions from an earlier test skewing th
 Demo: `demo/scenarios.py` has a dedicated structuring scenario — several small transfers
 from the same test number in sequence; the first 1-2 are approved individually (correct
 — nothing to see yet), a later one gets caught once the pattern plus a network signal
-cross the threshold together.
+cross the threshold together. The same scenario is also available as Scenario C in the
+Judge Demo Dock (see 5d), which is the preferred way to run it in front of judges.
+
+## 5c. STATUS: Evidence provenance (`signal_provenance`) — IMPLEMENTED
+
+Added 2026-09-11 (merged from `abin/amanah-stabilization-ui`). `signals_checked` only
+records which signals the agent *requested* — it says nothing about where the answer
+actually came from. `signal_provenance` closes that gap: a per-signal map recording
+`"live_nac"` (a real Nokia NaC response), `"simulated_fallback"` (the cached response
+from `cache_fallback.py`), or `"unavailable"` (neither produced usable data).
+
+- `agent/nodes.py::_fetch_with_fallback` now returns `(data, source)` and validates the
+  payload before trusting it — a response must be a non-empty dict, carry no `error`
+  key, and contain at least one recognised CAMARA field
+  (`latestSimChange` / `swapped` / `latestDeviceChange` / `roaming` / `reachable`).
+  Malformed-but-error-free responses no longer pass as live.
+- Written to Supabase as a `jsonb` column (`api/schema.sql`); `api/db.py` retries the
+  insert without the field if the remote table hasn't been migrated yet, so writes
+  degrade instead of failing.
+- Surfaced per-signal on the transaction detail page via `EvidenceSourceBadge.tsx`.
+- Covered by `tests/test_p2a_provenance.py` (13 tests).
+
+Why it matters for judging: the pitch claims five *live* telecom signals. This makes
+that claim auditable per transaction, and keeps it honest when the sandbox degrades
+mid-demo rather than silently presenting simulated data as live.
+
+## 5d. STATUS: Judge Demo Dock — the actual demo mechanism
+
+The four canonical demo scenarios from section 4 step 6 are implemented as an
+interactive dock on the `/verify` page, not as a terminal script. Defined in
+`SCENARIO_PRESETS` in `dashboard/components/verify/JudgeDemoDock.tsx`:
+
+| Code | Scenario | Inputs | Expected verdict |
+|---|---|---|---|
+| A | Clean Remittance | `+99999991001`, $75, 14:00, novelty 0.05 | APPROVE |
+| B | Account Takeover | `+99999991000`, $2,800, 02:00, novelty 0.95 | BLOCK |
+| C | Structuring Pattern | `+99999991000`, 5 sequential transfers ($45→$65) | BLOCK |
+| D | Novel Anomaly | `+99999991003`, $1,500, 15:00, novelty 0.35 | STEP-UP |
+
+Coverage against step 6's list: A is the clean approve; B is the clear block and
+mirrors the deck's "2:14 AM" story (`+99999991000` always reports `swapped=true`);
+D covers both the step-up case and the autoencoder-dominant novel-fraud case
+(ensemble 0.031 vs autoencoder 0.697, so the unsupervised branch is visibly doing
+the work); C covers the structuring attack from 5b.
+
+B and C call `DELETE /transactions/by-phone` first to isolate the test number, so a
+repeat run isn't skewed by leftover history.
+
+**These run against the live pipeline, not precomputed fixtures** — every click is a
+real `POST /transactions` through agent → NaC → ML → Supabase. Step 6's requirement
+that scenarios survive without live services is met by graceful degradation at each
+layer rather than by a separate offline script: the LLM falls back Groq → Gemini →
+`deterministic_signal_selector`, NaC falls back to `cache_fallback`, Supabase falls
+back to in-memory session history, and the ML models are local files. Those paths are
+covered by `tests/test_p0_safety.py`.
+
+`demo/scenarios.py` remains as a terminal-runnable version but currently only
+implements the structuring scenario; the dock supersedes it for live presentation.
 
 ## 6. How to work with Claude Code from here
 

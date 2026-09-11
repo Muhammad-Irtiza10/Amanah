@@ -114,6 +114,18 @@ export default function VerifyPage() {
         </p>
       </FadeIn>
 
+      {/* Judge Presentation Mode — first thing on the page so the scripted
+          scenarios are the entry point, not something to scroll for. */}
+      <FadeIn className="mb-8">
+        <JudgeDemoDock
+          onLoadPreset={handleLoadPreset}
+          onExecutionStart={handleScenarioStart}
+          onExecutionComplete={handleScenarioComplete}
+          onError={(msg) => setError(msg)}
+          disabled={inFlight}
+        />
+      </FadeIn>
+
       {/* Main Coordinated Workspace Layout */}
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Left Column: Customer Banking Remittance Interface (5 Cols on LG) */}
@@ -304,16 +316,6 @@ export default function VerifyPage() {
         </FadeIn>
       </div>
 
-      {/* Bottom Area: Collapsible Judge Presentation Mode */}
-      <div className="mt-10">
-        <JudgeDemoDock
-          onLoadPreset={handleLoadPreset}
-          onExecutionStart={handleScenarioStart}
-          onExecutionComplete={handleScenarioComplete}
-          onError={(msg) => setError(msg)}
-          disabled={inFlight}
-        />
-      </div>
     </main>
   );
 }
