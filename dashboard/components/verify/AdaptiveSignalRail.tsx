@@ -2,9 +2,12 @@
 
 import React from "react";
 import SignalIndicator from "@/components/SignalIndicator";
+import EvidenceSourceBadge from "@/components/EvidenceSourceBadge";
+import type { SignalSource } from "@/lib/api";
 
 interface AdaptiveSignalRailProps {
   signalsChecked?: string[];
+  signalProvenance?: Record<string, SignalSource>;
   isInFlight?: boolean;
   hasEvaluated?: boolean;
   signalReasoning?: string;
@@ -21,6 +24,7 @@ const ALL_SIGNALS = [
 
 export default function AdaptiveSignalRail({
   signalsChecked = [],
+  signalProvenance,
   isInFlight = false,
   hasEvaluated = false,
   signalReasoning,
@@ -173,11 +177,16 @@ export default function AdaptiveSignalRail({
                       </div>
                     </div>
 
-                    <div className="text-right">
+                    <div className="text-right flex items-center justify-end gap-1.5">
                       {isSelected ? (
-                        <span className="inline-flex items-center gap-1 rounded bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">
-                          SELECTED
-                        </span>
+                        <>
+                          <span className="inline-flex items-center gap-1 rounded bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">
+                            SELECTED
+                          </span>
+                          {signalProvenance?.[sig.id] && (
+                            <EvidenceSourceBadge source={signalProvenance[sig.id]} size="xs" />
+                          )}
+                        </>
                       ) : isNotRequested ? (
                         <span className="font-mono text-[10px] text-[var(--text-muted)]">
                           Not requested
@@ -231,11 +240,16 @@ export default function AdaptiveSignalRail({
                     {sig.name}
                   </span>
                 </div>
-                <div>
+                <div className="flex items-center gap-1.5">
                   {isSelected ? (
-                    <span className="font-mono text-[10px] font-bold text-emerald-400">
-                      SELECTED
-                    </span>
+                    <>
+                      <span className="font-mono text-[10px] font-bold text-emerald-400">
+                        SELECTED
+                      </span>
+                      {signalProvenance?.[sig.id] && (
+                        <EvidenceSourceBadge source={signalProvenance[sig.id]} size="xs" />
+                      )}
+                    </>
                   ) : isNotRequested ? (
                     <span className="font-mono text-[10px] text-[var(--text-muted)]">
                       Not requested

@@ -89,4 +89,5 @@ def assess_transaction(transaction: TransactionRequest) -> DecisionResponse:
         features=result["features"],
         explanation=result["explanation"],
         velocity=result["velocity"],
+        signal_provenance=final_state.get("signal_provenance", {}),
     )

@@ -18,9 +18,11 @@ create table transaction_decisions (
   signal_reasoning text,
   features jsonb not null,
   explanation jsonb not null,
-  velocity jsonb not null default '{}'::jsonb
+  velocity jsonb not null default '{}'::jsonb,
+  signal_provenance jsonb not null default '{}'::jsonb
 );
 
 -- If the table already exists (created before the velocity/structuring
--- check was added), run just this instead of the create table above:
+-- check or signal provenance was added), run just these instead of the create table above:
 -- alter table transaction_decisions add column velocity jsonb not null default '{}'::jsonb;
+-- alter table transaction_decisions add column if not exists signal_provenance jsonb not null default '{}'::jsonb;

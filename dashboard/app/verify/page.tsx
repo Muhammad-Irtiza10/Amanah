@@ -285,6 +285,7 @@ export default function VerifyPage() {
           {/* Signature Adaptive CAMARA Signal Rail */}
           <AdaptiveSignalRail
             signalsChecked={result?.signals_checked}
+            signalProvenance={result?.signal_provenance}
             isInFlight={inFlight}
             hasEvaluated={Boolean(result)}
             signalReasoning={result?.signal_reasoning}

@@ -50,8 +50,29 @@ def insert_row(row: dict) -> dict:
 
     try:
         client = _get_client()
-        response = client.table(TABLE_NAME).insert(row).execute()
-        return response.data[0]
+        try:
+            response = client.table(TABLE_NAME).insert(row).execute()
+            return response.data[0]
+        except Exception as insert_exc:
+            # The compatibility retry must ONLY trigger when the database error
+            # specifically indicates that the remote schema does not recognize the
+            # 'signal_provenance' column (e.g. PostgREST PGRST204 or Postgres 42703).
+            # Arbitrary failures (auth, permissions, network, timeouts) must NOT retry.
+            err_msg = str(insert_exc).lower()
+            is_missing_column = (
+                "signal_provenance" in err_msg
+                and any(t in err_msg for t in ["column", "schema cache", "could not find", "pgrst204", "42703"])
+            )
+            if is_missing_column and "signal_provenance" in row:
+                retry_row = {k: v for k, v in row.items() if k != "signal_provenance"}
+                try:
+                    retry_res = client.table(TABLE_NAME).insert(retry_row).execute()
+                    saved = dict(retry_res.data[0])
+                    saved["signal_provenance"] = row["signal_provenance"]
+                    return saved
+                except Exception:
+                    pass
+            raise insert_exc
     except Exception as exc:
         print(f"[api/db] Supabase insert failed ({exc.__class__.__name__}); stored in local session history")
         return local_row
@@ -75,6 +96,7 @@ def log_decision(transaction: dict, agent_state: dict) -> dict:
         "features": result["features"],
         "explanation": result["explanation"],
         "velocity": result["velocity"],
+        "signal_provenance": agent_state.get("signal_provenance", {}),
     }
     return insert_row(row)
 

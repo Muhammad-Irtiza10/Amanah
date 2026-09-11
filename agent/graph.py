@@ -27,6 +27,7 @@ class AgentState(TypedDict, total=False):
     signals_to_check: list[str]
     signal_reasoning: str
     signals: dict
+    signal_provenance: dict[str, str]
     result: dict
 
 

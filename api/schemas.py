@@ -45,6 +45,9 @@ class VelocityInfo(BaseModel):
     status: str = "available"
 
 
+SignalSource = Literal["live_nac", "simulated_fallback", "unavailable"]
+
+
 class DecisionResponse(BaseModel):
     # Populated when the Supabase write succeeds — lets the caller (the
     # /verify page) link straight to this transaction's full reasoning
@@ -61,6 +64,7 @@ class DecisionResponse(BaseModel):
     features: dict[str, float]
     explanation: Explanation
     velocity: VelocityInfo
+    signal_provenance: dict[str, SignalSource] = Field(default_factory=dict)
 
 
 class TransactionRecord(DecisionResponse):

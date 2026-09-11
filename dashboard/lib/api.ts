@@ -32,6 +32,8 @@ export interface VelocityInfo {
   status?: string;
 }
 
+export type SignalSource = "live_nac" | "simulated_fallback" | "unavailable";
+
 export interface DecisionResponse {
   // Populated when the Supabase write succeeded — lets the caller link to
   // this transaction's full reasoning trace. Null on the rare write-failed
@@ -47,6 +49,7 @@ export interface DecisionResponse {
   features: Record<string, number>;
   explanation: Explanation;
   velocity: VelocityInfo;
+  signal_provenance?: Record<string, SignalSource>;
 }
 
 export interface TransactionRecord extends DecisionResponse {
