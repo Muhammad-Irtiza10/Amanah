@@ -279,7 +279,7 @@ export default function JudgeDemoDock({
           </div>
 
           {/* Active Scenario Detail Card (Only ONE expanded at a time) */}
-          <div className="mt-3 rounded-lg border border-[var(--border-subtle)]/90 bg-[var(--surface-elevated)] backdrop-blur-md p-4 shadow-md">
+          <div className="mt-3 rounded-lg border border-[var(--border-subtle)]/90 bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10 p-4 shadow-md">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)]/80 pb-2.5">
               <div>
                 <span className="font-mono text-xs font-bold text-[var(--text-primary)]">

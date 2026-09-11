@@ -31,7 +31,7 @@ export default function DecisionReveal({
 
   return (
     <div
-      className={`rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-6 shadow-xl transition-all ${className}`}
+      className={`rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10 p-6 shadow-xl transition-all ${className}`}
     >
       {/* Top Banner: Decision & Forensic Deep Link */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">

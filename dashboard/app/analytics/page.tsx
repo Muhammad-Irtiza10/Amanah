@@ -53,7 +53,7 @@ export default async function AnalyticsPage() {
               engine attribution, and signal-check frequency.
             </p>
           </div>
-          <span className="rounded border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)]">
+          <span className="rounded border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10 px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)]">
             Trailing 500
           </span>
         </div>
@@ -82,7 +82,7 @@ export default async function AnalyticsPage() {
         </StaggerItem>
       </StaggerGroup>
 
-      <FadeIn className="mb-6 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-4">
+      <FadeIn className="mb-6 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10 p-4">
         <h2 className="mb-4 font-mono text-sm text-[var(--text-secondary)]">
           Decisions over the last 14 days
         </h2>
@@ -90,7 +90,7 @@ export default async function AnalyticsPage() {
       </FadeIn>
 
       <StaggerGroup className="grid gap-6 sm:grid-cols-2">
-        <StaggerItem className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-4">
+        <StaggerItem className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10 p-4">
           <h2 className="mb-4 font-mono text-sm text-[var(--text-secondary)]">Decision breakdown</h2>
           <BarList
             rows={decisions.map((d) => ({
@@ -101,7 +101,7 @@ export default async function AnalyticsPage() {
           />
         </StaggerItem>
 
-        <StaggerItem className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-4">
+        <StaggerItem className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10 p-4">
           <h2 className="mb-1 font-mono text-sm text-[var(--text-secondary)]">
             Driving branch (flagged only)
           </h2>
@@ -117,7 +117,7 @@ export default async function AnalyticsPage() {
           />
         </StaggerItem>
 
-        <StaggerItem className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-4 sm:col-span-2">
+        <StaggerItem className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10 p-4 sm:col-span-2">
           <h2 className="mb-4 font-mono text-sm text-[var(--text-secondary)]">
             Signals checked (frequency)
           </h2>

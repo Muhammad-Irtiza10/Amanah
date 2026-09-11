@@ -45,7 +45,7 @@ export function TiltCard({
         opacity: isDimmed ? 0.45 : 1,
         borderColor: isActive ? "var(--decision-approve)" : "var(--border-subtle)",
         boxShadow: isActive
-          ? "0 0 0 1px rgba(16,185,129,0.25), 0 14px 32px -10px rgba(16,185,129,0.4)"
+          ? "inset 0 1px 0 rgba(255,255,255,0.08), 0 0 0 1px rgba(16,185,129,0.4), 0 0 32px rgba(16,185,129,0.35), 0 18px 36px -10px rgba(0,0,0,0.6)"
           : "none",
       }}
     >
@@ -54,7 +54,7 @@ export function TiltCard({
           aria-hidden
           className="pointer-events-none absolute inset-0 rounded-lg"
           style={{
-            background: `radial-gradient(220px circle at ${spot.x}% ${spot.y}%, rgba(52,211,153,0.16), transparent 70%)`,
+            background: `radial-gradient(220px circle at ${spot.x}% ${spot.y}%, rgba(52,211,153,0.28), transparent 70%)`,
           }}
         />
       )}

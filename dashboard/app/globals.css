@@ -5,20 +5,20 @@
   --brand-ink: #13332b;
   --brand-emerald: #0e5b4a;
   --brand-emerald-bright: #10b981;
-  --brand-gold: #c09a2e;
+  --brand-gold: #e0a329;
 
   /* Canvas & Elevated (glass) Surfaces */
-  --background: #0c211b;
+  --background: #081712;
   --foreground: #f3f1e6;
-  --surface-elevated: rgba(19, 51, 43, 0.55);
-  --surface-secondary: rgba(14, 91, 74, 0.16);
-  --surface-interactive: rgba(192, 154, 46, 0.10);
-  --surface-terminal: #081714;
+  --surface-elevated: rgba(17, 48, 40, 0.66);
+  --surface-secondary: rgba(14, 91, 74, 0.22);
+  --surface-interactive: rgba(224, 163, 41, 0.14);
+  --surface-terminal: #061310;
 
   /* Structural Borders (glass edge glow) */
-  --border-subtle: rgba(224, 199, 122, 0.14);
-  --border-elevated: rgba(14, 91, 74, 0.5);
-  --border-active: rgba(192, 154, 46, 0.55);
+  --border-subtle: rgba(232, 195, 120, 0.2);
+  --border-elevated: rgba(16, 185, 129, 0.42);
+  --border-active: rgba(224, 163, 41, 0.65);
 
   /* Typography Colors */
   --text-primary: #f3f1e6;
@@ -28,22 +28,22 @@
 
   /* Decision States & Semantics */
   --decision-approve: #10b981;
-  --decision-approve-surface: rgba(16, 185, 129, 0.10);
-  --decision-approve-border: rgba(16, 185, 129, 0.32);
+  --decision-approve-surface: rgba(16, 185, 129, 0.14);
+  --decision-approve-border: rgba(16, 185, 129, 0.42);
 
-  --decision-step-up: #c09a2e;
-  --decision-step-up-surface: rgba(192, 154, 46, 0.10);
-  --decision-step-up-border: rgba(192, 154, 46, 0.35);
+  --decision-step-up: #e0a329;
+  --decision-step-up-surface: rgba(224, 163, 41, 0.14);
+  --decision-step-up-border: rgba(224, 163, 41, 0.45);
 
   --decision-block: #e2574c;
-  --decision-block-surface: rgba(226, 87, 76, 0.10);
-  --decision-block-border: rgba(226, 87, 76, 0.32);
+  --decision-block-surface: rgba(226, 87, 76, 0.14);
+  --decision-block-border: rgba(226, 87, 76, 0.42);
 
   /* Network Intelligence Accents */
-  --network-idle: rgba(224, 199, 122, 0.06);
+  --network-idle: rgba(232, 195, 120, 0.08);
   --network-active: #10b981;
-  --network-active-surface: rgba(16, 185, 129, 0.08);
-  --network-active-border: rgba(16, 185, 129, 0.25);
+  --network-active-surface: rgba(16, 185, 129, 0.12);
+  --network-active-border: rgba(16, 185, 129, 0.38);
 
   /* Degraded / Fallback State */
   --status-degraded: #fb923c;
@@ -85,22 +85,26 @@
 
 body {
   background:
-    radial-gradient(ellipse 1200px 800px at 50% -10%, rgba(14, 91, 74, 0.28), transparent 60%),
-    radial-gradient(ellipse 900px 600px at 100% 100%, rgba(192, 154, 46, 0.08), transparent 55%),
-    var(--background);
+    radial-gradient(ellipse 1300px 850px at 50% -12%, rgba(16, 185, 129, 0.32), transparent 62%),
+    radial-gradient(ellipse 1000px 700px at 105% 105%, rgba(224, 163, 41, 0.18), transparent 58%),
+    radial-gradient(ellipse 800px 600px at -5% 60%, rgba(14, 91, 74, 0.22), transparent 55%),
+    linear-gradient(180deg, #0a1e18 0%, var(--background) 45%, #050f0c 100%);
   background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   letter-spacing: -0.011em;
 }
 
-/* Reusable glassmorphism panel: semi-transparent ink surface, soft blur, thin glow edge */
+/* Reusable glassmorphism panel: semi-transparent ink surface, strong blur, luminous edge */
 .glass-panel {
   background: var(--surface-elevated);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(24px) saturate(1.3);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
   border: 1px solid var(--border-subtle);
-  box-shadow: 0 0 0 1px rgba(192, 154, 46, 0.05), 0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 1px rgba(224, 163, 41, 0.08),
+    0 24px 48px -24px rgba(0, 0, 0, 0.75);
 }
 
 /* Accessibility: High-contrast focus indicator */
@@ -128,13 +132,13 @@ body {
 }
 
 .text-glow-emerald {
-  text-shadow: 0 0 28px rgba(16, 185, 129, 0.45), 0 0 6px rgba(52, 211, 153, 0.25);
+  text-shadow: 0 0 40px rgba(16, 185, 129, 0.65), 0 0 14px rgba(52, 211, 153, 0.45), 0 0 4px rgba(163, 255, 220, 0.3);
 }
 
 /* Agent-core centerpiece: glow halo pulse + subtle sway (not a full spin) */
 @keyframes agent-core-glow {
-  0%, 100% { opacity: 0.55; transform: scale(0.92); }
-  50% { opacity: 1; transform: scale(1.08); }
+  0%, 100% { opacity: 0.65; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.14); }
 }
 @keyframes agent-core-sway {
   0%, 100% { transform: rotate(-3deg) scale(1); }

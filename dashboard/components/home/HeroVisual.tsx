@@ -2,43 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const NODES = [
-  { x: 8, y: 20 }, { x: 22, y: 55 }, { x: 40, y: 15 }, { x: 58, y: 60 },
-  { x: 72, y: 25 }, { x: 88, y: 50 }, { x: 15, y: 80 }, { x: 50, y: 85 },
-  { x: 80, y: 78 }, { x: 95, y: 18 },
-];
-const LINES: [number, number][] = [
-  [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [1, 6], [3, 7], [5, 8], [4, 9],
-];
-
-function HeroNodes() {
-  return (
-    <svg className="h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
-      {LINES.map(([a, b], i) => (
-        <line
-          key={i}
-          x1={NODES[a].x}
-          y1={NODES[a].y}
-          x2={NODES[b].x}
-          y2={NODES[b].y}
-          stroke="rgba(16,185,129,0.18)"
-          strokeWidth={0.15}
-        />
-      ))}
-      {NODES.map((n, i) => (
-        <circle
-          key={i}
-          cx={n.x}
-          cy={n.y}
-          r={0.6}
-          fill="rgba(52,211,153,0.6)"
-          style={{ animation: `pulse-node 3.2s ease-in-out ${i * 0.25}s infinite` }}
-        />
-      ))}
-    </svg>
-  );
-}
-
 export function HeroVisual({
   children,
   className,
@@ -84,18 +47,7 @@ export function HeroVisual({
         aria-hidden
         className="pointer-events-none absolute inset-0"
         style={{
-          transform: `scale(${1 + scrollT * 0.35}) translateY(${scrollT * -40}px)`,
-          opacity: 1 - scrollT * 0.9,
-        }}
-      >
-        <HeroNodes />
-      </div>
-
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background: `radial-gradient(480px circle at ${spot.x}% ${spot.y}%, rgba(16,185,129,0.16), transparent 65%)`,
+          background: `radial-gradient(520px circle at ${spot.x}% ${spot.y}%, rgba(16,185,129,0.24), rgba(224,163,41,0.06) 45%, transparent 68%)`,
         }}
       />
 

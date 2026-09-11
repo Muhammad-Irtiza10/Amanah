@@ -118,7 +118,7 @@ export default function VerifyPage() {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Left Column: Customer Banking Remittance Interface (5 Cols on LG) */}
         <FadeIn className="lg:col-span-5">
-          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-6 shadow-xl">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10 p-6 shadow-xl">
             {/* Header: Customer Banking typography */}
             <div className="mb-6 flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
               <div>

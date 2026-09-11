@@ -35,7 +35,7 @@ export default function DecisionsPage() {
 
           {/* Quick Context Chips */}
           <div className="flex items-center gap-2 font-mono text-xs">
-            <span className="rounded border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md px-2.5 py-1 text-[var(--text-secondary)]">
+            <span className="rounded border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10 px-2.5 py-1 text-[var(--text-secondary)]">
               Decision Audit Feed
             </span>
           </div>
@@ -43,7 +43,7 @@ export default function DecisionsPage() {
 
         {/* Slice Summary Counter Chips (Truthful: applies to loaded records) */}
         <StaggerGroup className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-5 sm:gap-3">
-          <StaggerItem className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-2.5">
+          <StaggerItem className="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10 p-2.5">
             <span className="block text-[10px] font-mono text-[var(--text-muted)] uppercase">
               Current Feed Slice
             </span>
@@ -113,7 +113,7 @@ export default function DecisionsPage() {
                 className={`rounded-md px-3 py-1.5 font-mono text-xs font-medium transition-all ${
                   isActive
                     ? "border border-[var(--border-active)] bg-[var(--surface-interactive)] text-white shadow-sm"
-                    : "border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md text-[var(--text-secondary)] hover:bg-[var(--surface-interactive)] hover:text-[var(--text-primary)]"
+                    : "border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10 text-[var(--text-secondary)] hover:bg-[var(--surface-interactive)] hover:text-[var(--text-primary)]"
                 }`}
               >
                 {tab.label}
@@ -129,7 +129,7 @@ export default function DecisionsPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search phone or audit ID..."
-            className="w-full rounded-md border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md px-3 py-1.5 font-mono text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus:border-emerald-500/50 focus:outline-none"
+            className="w-full rounded-md border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10 px-3 py-1.5 font-mono text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus:border-emerald-500/50 focus:outline-none"
             aria-label="Filter transactions by phone or audit ID"
           />
           {searchQuery && (

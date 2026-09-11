@@ -39,7 +39,7 @@ export default function NavBar() {
 
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10">
       <div className="mx-auto flex max-w-[1700px] items-center justify-between px-4 py-3 sm:px-6">
         {/* Brand identity */}
         <div className="flex items-center gap-3">
@@ -107,7 +107,7 @@ export default function NavBar() {
               </>
             ) : apiConnected ? (
               <>
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.6)]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.85)]" />
                 <span className="text-[var(--text-secondary)]">
                   <span className="hidden sm:inline">Amanah API · </span>Online
                 </span>
@@ -145,7 +145,7 @@ export default function NavBar() {
 
       {/* Mobile navigation drawer / disclosure */}
       {mobileMenuOpen && (
-        <div className="border-t border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md px-4 py-3 md:hidden">
+        <div className="border-t border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10 px-4 py-3 md:hidden">
           <nav className="flex flex-col gap-1 text-sm font-medium" aria-label="Mobile Navigation">
             {LINKS.map((link) => {
               const active = pathname === link.href;

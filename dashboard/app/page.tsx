@@ -37,19 +37,19 @@ export default async function LandingPage() {
       {/* Hero */}
       <HeroVisual className="mx-auto max-w-[1600px] px-4 pt-16 pb-12 text-center">
         <StaggerGroup>
-          <StaggerItem className="mb-6 flex justify-center">
+          <StaggerItem className="mb-5 flex justify-center">
             <AgentCore
-              size={130}
+              size={92}
               readoutLabel={stats.total > 0 ? "Decisions today" : undefined}
               readoutValue={stats.total > 0 ? String(stats.total) : undefined}
             />
           </StaggerItem>
           <StaggerItem className="mb-4 flex items-center justify-center gap-2 font-mono text-xs tracking-widest text-emerald-400 uppercase">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.6)]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.85)]" />
             MENA Ignite 2026 · Secure Fintech &amp; Anti-Fraud
           </StaggerItem>
           <StaggerItem>
-            <h1 className="text-glow-emerald text-balance font-mono text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl">
+            <h1 className="text-glow-emerald text-balance font-mono text-5xl font-bold tracking-tight text-[var(--text-primary)] sm:text-6xl">
               AMANAH
             </h1>
           </StaggerItem>
@@ -60,16 +60,16 @@ export default async function LandingPage() {
               before pilgrims and remittance senders lose their money.
             </p>
           </StaggerItem>
-          <StaggerItem className="flex justify-center gap-3">
+          <StaggerItem className="flex items-center justify-center gap-4">
             <Link
               href="/decisions"
-              className="rounded-md bg-emerald-600 px-5 py-2.5 font-medium text-white shadow-sm transition-all hover:bg-emerald-500 active:scale-[0.98]"
+              className="rounded-md bg-emerald-600 px-7 py-3.5 text-base font-semibold text-white shadow-[0_0_28px_rgba(16,185,129,0.35)] transition-all hover:bg-emerald-500 hover:shadow-[0_0_36px_rgba(16,185,129,0.5)] active:scale-[0.98]"
             >
               See live decisions
             </Link>
             <Link
               href="/verify"
-              className="rounded-md border border-[var(--border-elevated)] bg-[var(--surface-elevated)] backdrop-blur-md px-5 py-2.5 font-medium text-[var(--text-primary)] transition-all hover:border-[var(--border-active)] hover:bg-[var(--surface-interactive)] active:scale-[0.98]"
+              className="rounded-md px-4 py-2 text-sm font-medium text-[var(--text-secondary)] underline decoration-[var(--border-elevated)] underline-offset-4 transition-colors hover:text-[var(--text-primary)]"
             >
               Try the demo
             </Link>
@@ -97,7 +97,7 @@ export default async function LandingPage() {
       <div className="pb-4" />
 
       {/* The problem */}
-      <section className="border-t border-[var(--border-subtle)] bg-[var(--surface-elevated)]/40 backdrop-blur-md">
+      <section className="border-t border-[var(--border-subtle)] bg-[var(--surface-elevated)]/40 backdrop-blur-xl ring-1 ring-inset ring-white/10">
         <FadeIn className="mx-auto max-w-[1600px] px-4 py-14">
           <h2 className="mb-3 text-xl font-semibold text-[var(--text-primary)]">The problem</h2>
           <p className="max-w-2xl text-[var(--text-secondary)]">
@@ -119,7 +119,7 @@ export default async function LandingPage() {
       </section>
 
       {/* The 5 signals */}
-      <section className="border-t border-[var(--border-subtle)] bg-[var(--surface-elevated)]/40 backdrop-blur-md">
+      <section className="border-t border-[var(--border-subtle)] bg-[var(--surface-elevated)]/40 backdrop-blur-xl ring-1 ring-inset ring-white/10">
         <div className="mx-auto max-w-[1600px] px-4 py-14">
           <FadeIn>
             <h2 className="mb-1 text-xl font-semibold text-[var(--text-primary)]">

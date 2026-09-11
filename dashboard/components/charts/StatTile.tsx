@@ -18,7 +18,7 @@ export function StatTile({
 }) {
   return (
     <div
-      className="group rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-4 transition-colors hover:border-[var(--border-elevated)]"
+      className="group rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10 p-4 transition-colors hover:border-[var(--border-elevated)]"
       style={{ borderTopColor: TONE_ACCENT[tone], borderTopWidth: "2px" }}
     >
       <p className="font-mono text-[11px] tracking-wide text-[var(--text-muted)] uppercase">

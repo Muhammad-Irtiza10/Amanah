@@ -43,7 +43,7 @@ export function EntryReveal() {
           width={96}
           height={96}
           priority
-          className="drop-shadow-[0_0_34px_rgba(192,154,46,0.55)]"
+          className="drop-shadow-[0_0_46px_rgba(224,163,41,0.75)]"
         />
       </div>
       <div

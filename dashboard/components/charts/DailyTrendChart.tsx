@@ -110,7 +110,7 @@ export function DailyTrendChart({ data }: { data: DailyBucket[] }) {
       </svg>
 
       {hoveredIndex !== null && (
-        <div className="pointer-events-none absolute top-0 right-0 rounded-md border border-[var(--border-elevated)] bg-[var(--surface-elevated)] backdrop-blur-md px-3 py-2 font-mono text-xs shadow-lg">
+        <div className="pointer-events-none absolute top-0 right-0 rounded-md border border-[var(--border-elevated)] bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10 px-3 py-2 font-mono text-xs shadow-lg">
           <p className="mb-1 font-medium text-[var(--text-primary)]">{data[hoveredIndex].date}</p>
           {SERIES.map((s) => (
             <p key={s.key} className="flex items-center gap-1.5 tabular-nums text-[var(--text-secondary)]">

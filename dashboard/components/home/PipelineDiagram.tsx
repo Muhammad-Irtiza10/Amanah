@@ -18,7 +18,7 @@ export function PipelineDiagram({ steps }: { steps: { title: string; desc: strin
             index={i}
             hoveredIndex={hoveredIndex}
             onHover={setHoveredIndex}
-            className="flex-1 bg-[var(--surface-elevated)] backdrop-blur-md"
+            className="flex-1 bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10"
           >
             <p className="mb-1 font-mono text-[10px] tracking-widest text-[var(--text-muted)] uppercase">
               {String(i + 1).padStart(2, "0")}

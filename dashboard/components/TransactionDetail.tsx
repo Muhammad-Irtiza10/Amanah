@@ -48,7 +48,7 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
           1. CASE HEADER
           ─────────────────────────────────────────────────────────── */}
       <StaggerItem>
-      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-6 shadow-xl">
+      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10 p-6 shadow-xl">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-[var(--border-subtle)] pb-5">
           <div>
             <div className="flex items-center gap-2">
@@ -139,7 +139,7 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
           2. BANK CONTEXT (What did the bank know?)
           ─────────────────────────────────────────────────────────── */}
       <StaggerItem>
-      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-6 shadow-lg">
+      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10 p-6 shadow-lg">
         <div className="border-b border-[var(--border-subtle)] pb-3">
           <h2 className="font-mono text-sm font-semibold tracking-wide text-[var(--text-primary)] uppercase">
             1. Bank Transaction Context
@@ -219,7 +219,7 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
           3. NETWORK EVIDENCE REQUEST (What did the agent request?)
           ─────────────────────────────────────────────────────────── */}
       <StaggerItem>
-      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-6 shadow-lg">
+      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10 p-6 shadow-lg">
         <div className="border-b border-[var(--border-subtle)] pb-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -281,7 +281,7 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
           4. DUAL-BRANCH RISK ENGINE (What did the ML models score?)
           ─────────────────────────────────────────────────────────── */}
       <StaggerItem>
-      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-6 shadow-lg">
+      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10 p-6 shadow-lg">
         <div className="border-b border-[var(--border-subtle)] pb-3">
           <h2 className="font-mono text-sm font-semibold tracking-wide text-[var(--text-primary)] uppercase">
             3. Dual-Branch Risk Engine
@@ -396,7 +396,7 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
           5. VELOCITY & STRUCTURING POLICY (Did velocity change it?)
           ─────────────────────────────────────────────────────────── */}
       <StaggerItem>
-      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-6 shadow-lg">
+      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10 p-6 shadow-lg">
         <div className="border-b border-[var(--border-subtle)] pb-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -493,7 +493,7 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
           7. AGENT SIGNAL-SELECTION RATIONALE
           ─────────────────────────────────────────────────────────── */}
       <StaggerItem>
-      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-6 shadow-lg">
+      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10 p-6 shadow-lg">
         <div className="border-b border-[var(--border-subtle)] pb-3">
           <h2 className="font-mono text-sm font-semibold tracking-wide text-[var(--text-primary)] uppercase">
             6. Agent Signal-Selection Rationale
@@ -515,7 +515,7 @@ export default function TransactionDetail({ transaction }: { transaction: Transa
           8. FINAL DECISION & AUDIT RECORD
           ─────────────────────────────────────────────────────────── */}
       <StaggerItem>
-      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-6 shadow-lg">
+      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10 p-6 shadow-lg">
         <div className="border-b border-[var(--border-subtle)] pb-3">
           <h2 className="font-mono text-sm font-semibold tracking-wide text-[var(--text-primary)] uppercase">
             7. Final Decision & Audit Record

@@ -153,7 +153,7 @@ export default function DecisionFeed({
 
       {/* Main Feed Container */}
       {filteredTransactions.length === 0 ? (
-        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-8 text-center">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10 p-8 text-center">
           <p className="font-mono text-sm text-[var(--text-secondary)]">
             {transactions.length === 0
               ? "No transactions recorded in current feed."
@@ -164,7 +164,7 @@ export default function DecisionFeed({
           </p>
         </div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md shadow-lg">
+        <div className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10 shadow-lg">
           <div className="divide-y divide-[var(--border-subtle)]" role="feed" aria-busy={fetchState === "fetching"}>
             {filteredTransactions.map((txn) => {
               const isNewlyArrived = newlyArrivedIds.has(txn.id);

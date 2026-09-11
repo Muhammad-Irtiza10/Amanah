@@ -32,7 +32,7 @@ export default function TransactionJourney({
 
   return (
     <div
-      className={`rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-md p-4 shadow-xl ${className}`}
+      className={`rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] backdrop-blur-xl ring-1 ring-inset ring-white/10 p-4 shadow-xl ${className}`}
     >
       {/* Header & Overall Status */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
