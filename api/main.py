@@ -1,5 +1,6 @@
 # FastAPI webhook endpoint — orchestrates agent -> ML -> decision
 
+import os
 import sys
 from pathlib import Path
 
@@ -15,9 +16,19 @@ from nac.client import validate_state
 
 app = FastAPI()
 
+# Local dev origins are always allowed. The deployed frontend's exact origin
+# isn't known until it's live, so it's read from an env var (set FRONTEND_URL
+# on Render once the Vercel domain exists — no redeploy-from-source needed).
+# allow_origin_regex separately covers every Vercel preview deployment
+# (project-hash-team.vercel.app), which changes on every PR/push.
+_allowed_origins = ["http://localhost:3000"]
+if frontend_url := os.getenv("FRONTEND_URL"):
+    _allowed_origins.append(frontend_url)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=_allowed_origins,
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_methods=["*"],
     allow_headers=["*"],
 )

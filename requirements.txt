@@ -1,3 +1,8 @@
+# CPU-only torch build — the plain PyPI package resolves to the full CUDA
+# wheel (often 1GB+), which risks build timeouts / disk-quota failures on a
+# free-tier host for a model that only ever runs CPU inference here.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
 requests
 python-dotenv
 network_as_code
