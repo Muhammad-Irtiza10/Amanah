@@ -121,15 +121,19 @@ export default function JudgeDemoDock({
     setResetError(null);
 
     try {
-      // Scenario Isolation: Reset history before executing Scenario B or Scenario C
-      if (preset.phone === "+99999991000") {
-        setSequentialProgress("Isolating test number: resetting historical records...");
-        const resetOk = await handleResetHistory(preset.phone);
-        if (!resetOk) {
-          setActiveRunningId(null);
-          setSequentialProgress(null);
-          return;
-        }
+      // Scenario Isolation: reset this preset's number before every run, not
+      // just B/C's shared +99999991000. Any scenario re-run accumulates
+      // history on its own number, and once enough transactions land within
+      // the velocity windows, check_velocity's escalation silently overrides
+      // the scenario's intended verdict with BLOCK/step-up regardless of the
+      // transaction's own risk score — which is confusing during rehearsal,
+      // not a real fraud signal.
+      setSequentialProgress("Isolating test number: resetting historical records...");
+      const resetOk = await handleResetHistory(preset.phone);
+      if (!resetOk) {
+        setActiveRunningId(null);
+        setSequentialProgress(null);
+        return;
       }
 
       onExecutionStart();
@@ -360,6 +364,13 @@ export default function JudgeDemoDock({
                 className="rounded border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-2.5 py-1 text-[var(--text-secondary)] hover:text-white"
               >
                 Reset +99999991001 History
+              </button>
+              <button
+                type="button"
+                onClick={() => handleResetHistory("+99999991003")}
+                className="rounded border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-2.5 py-1 text-[var(--text-secondary)] hover:text-white"
+              >
+                Reset +99999991003 History
               </button>
             </div>
           </div>
