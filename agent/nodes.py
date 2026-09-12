@@ -86,6 +86,18 @@ Signals available:
 A small transfer to a known beneficiary might only need number_verification. A large transfer to \
 a brand-new beneficiary at an odd hour should get the full sweep.
 
+Concrete risk thresholds, calibrated against the risk model's training data — use these, don't \
+estimate your own: \
+- amount >= $500: elevated risk. Check number_verification and reachability at minimum; add \
+sim_swap, device_swap, or roaming only if something else about the transaction points to them \
+specifically (odd hour, new beneficiary, etc.) — don't add every signal just because the amount \
+is elevated. \
+- amount >= $1500 AND (beneficiary_novelty >= 0.5 OR hour_of_day is before 6 or 23+): high risk. \
+Do the full sweep (all 5 signals). \
+- Otherwise (amount under $500, established beneficiary, normal hour): this is genuinely low \
+risk — number_verification alone is usually enough. Don't over-check a clean transaction just to \
+be thorough.
+
 Respond with strict JSON only, no other text: \
 {"signals": [list of signal names to check, from the 5 above], "reasoning": "one sentence why"}
 """
