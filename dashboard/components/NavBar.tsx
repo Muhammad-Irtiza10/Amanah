@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -48,8 +49,15 @@ export default function NavBar() {
             className="group flex items-center gap-2.5 focus-visible:rounded"
             aria-label="Amanah Home"
           >
-            <div className="flex h-7 w-7 items-center justify-center rounded border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 font-mono text-sm font-bold shadow-sm transition-colors group-hover:border-emerald-400">
-              A
+            <div className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-cyan-500/30 bg-cyan-950/20 p-1 shadow-sm transition-all group-hover:border-cyan-400/50 group-hover:shadow-[0_0_12px_rgba(0,194,203,0.25)]">
+              <Image
+                src="/logo-emblem.png"
+                alt="Amanah Logo"
+                width={28}
+                height={28}
+                className="h-full w-full object-contain"
+                priority
+              />
             </div>
             <div className="flex flex-col">
               <span className="font-mono text-sm font-semibold tracking-wider text-[var(--text-primary)]">
